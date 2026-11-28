@@ -1,0 +1,45 @@
+MyDOS/80 HWLINK Tester 0.3.0-E03 - the BASIC start
+============================================================
+
+For the Model III and the Model 4 (Model III mode). Not for the Model 4P
+(it uses its ROM serial loader).
+Receiver: 122 bytes at 7000h, SHA-256
+fbb0daed3ee76ae44b318fcbe7106b400fb2bbad9bc458b1821d3c0be8bc0486. The
+serial line runs at 9600 baud. Use the program of the release you run
+(this one: 0.3.0-E03); its DATA are that release's receiver.
+
+Model III (ROM BASIC start):
+  1. Connect the serial cable; no disk in the drives.
+  2. Switch on (or press RESET). At 'Diskette?' press BREAK. At 'Cass?'
+     press ENTER; at 'Memory Size?' type 28671 and ENTER.
+  3. At READY, type the program below exactly; then RUN.
+
+Model 4 (Model III mode, ROM BASIC start):
+  1. Needed: 64 KB or 128 KB of RAM, the RS-232 port (an option board on
+     the 1983 Model 4; built in on the Gate Array Model 4), a null-modem
+     cable; no disk in the drives.
+  2. Switch on (or press RESET). The Model 4 starts its Model III ROM:
+     if it asks 'Diskette?', press BREAK; at 'Cass?' press ENTER; at
+     'Memory Size?' type 28671 and ENTER.
+  3. At READY, type the program below exactly; then RUN.
+
+The program (type each line exactly, ENTER after each):
+
+  10 S=0:FOR I=28672 TO 28793:READ A:S=S+A:POKE I,A:NEXT
+  20 IF S<>16667 THEN PRINT "TYPING MISTAKE":END
+  30 POKE 16526,0:POKE 16527,112:X=USR(0)
+  100 DATA 243,62,255,211,232,62,238,211,233,62,119,211
+  110 DATA 234,62,82,205,111,112,1,0,0,219,234,23
+  120 DATA 56,7,11,120,177,32,246,24,236,219,235,254
+  130 DATA 76,40,13,254,74,32,226,205,94,112,62,75
+  140 DATA 205,111,112,233,205,94,112,229,205,94,112,68
+  150 DATA 77,225,30,0,205,103,112,119,131,95,35,11
+  160 DATA 120,177,32,244,205,103,112,187,62,75,40,2
+  170 DATA 62,69,205,111,112,205,103,112,24,197,205,103
+  180 DATA 112,111,205,103,112,103,201,219,234,23,48,251
+  190 DATA 219,235,201,245,219,234,203,119,40,250,241,211
+  200 DATA 235,201
+
+Then RUN when the tester asks (./mydos80-hwtest run --machine m3 or m4).
+'TYPING MISTAKE' means a DATA line differs: LIST it, correct it, RUN
+again.

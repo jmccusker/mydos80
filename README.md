@@ -10,27 +10,34 @@ what you find.
 > under an open-source license. This repository distributes evaluation disk
 > images, the HWLINK hardware tester, and documentation.
 
-## The HWLINK Tester for the Model 4P (experimental)
+## The HWLINK Tester (experimental)
 
-**[HWLINK Tester 0.2.0-E02](https://github.com/jmccusker/mydos80/releases/tag/hwtest-v0.2.0-e02)**
+**[HWLINK Tester 0.3.0-E03](https://github.com/jmccusker/mydos80/releases/tag/hwtest-v0.3.0-e03)**
 is a Linux program (Fedora or Ubuntu, Python 3.10+, no development tools
-needed) that checks a **real TRS-80 Model 4P** over a serial cable and
-writes one plain-text report: the ROM serial loader and serial chip, CPU,
-memory, video, keyboard and, **read only**, the floppy controller and
-drives. It never writes to a disk and installs nothing on the 4P. New in
-E02: findings with likely causes, automatic read-only follow-up checks,
-a comparison with the trs80gp emulator's 4P, recovery from a lost
-connection, a drive-identification check and faster floppy reads.
-[E01](https://github.com/jmccusker/mydos80/releases/tag/hwtest-v0.1.0-e01)
-remains available unchanged.
+needed) that checks a **real TRS-80 Model III, Model 4 or Model 4P** over
+a serial cable and writes one plain-text report with its own findings:
+the serial link, CPU, memory, video, keyboard and, **read only**, the
+floppy controller and drives. It never writes to a disk and installs
+nothing on the TRS-80. New in E03: the **Model III** and the **Model 4 /
+Gate Array Model 4 in Model III mode**, started by a short BASIC program
+typed at ROM BASIC (the Model 4P still uses its ROM serial loader);
+double-density floppy reads at the Model III's 2 MHz clock; a machine
+choice and a clear explanation of what is not supported (**native Model
+4 mode is not supported**); and a shareable comparison of results with
+the trs80gp emulator.
+[E02](https://github.com/jmccusker/mydos80/releases/tag/hwtest-v0.2.0-e02)
+and [E01](https://github.com/jmccusker/mydos80/releases/tag/hwtest-v0.1.0-e01)
+(Model 4P) remain available unchanged.
 
-> **EXPERIMENTAL: not yet validated on a real Model 4P.** It has passed its
-> tests against a simulated 4P on Ubuntu and Fedora; the first real runs
-> are what it is for. Failed or unexpected results are just as valuable as
+> **EXPERIMENTAL: not yet validated on physical hardware.** It has passed
+> its tests against simulated machines on Ubuntu and Fedora, and its
+> Model III start has run on the trs80gp emulator; it has not yet run on
+> a real Model III, Model 4 or Model 4P. The first real runs are what it
+> is for. Failed or unexpected results are just as valuable as
 > successes: please report them.
 
-Installation, use, upgrading from E01 and reporting:
-**[hwtest/README.md](hwtest/README.md)**.
+Installation, use, the BASIC start, upgrading from E01 or E02 and
+reporting: **[hwtest/README.md](hwtest/README.md)**.
 
 **Evaluation license, in short** ([NOTICE.md](NOTICE.md) is the full
 text): you may download and run MyDOS/80, keep personal backup copies

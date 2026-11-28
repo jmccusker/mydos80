@@ -1,5 +1,5 @@
 name: HWLINK tester report
-description: A report from the MyDOS/80 HWLINK Tester (Linux, Model 4P), self-test or real 4P, complete or stopped early.
+description: A report from the MyDOS/80 HWLINK Tester (Linux; Model III, Model 4, Model 4P), self-test or a real machine, complete or stopped early.
 title: "HWTEST report: "
 labels: ["hwtest", "real-hardware"]
 body:
@@ -9,8 +9,8 @@ body:
         Thank you for running the HWLINK Tester. **A failure, a test that stopped early, or an
         unexpected result is just as useful as a success.** Please attach the run's `REPORT.txt`
         from `~/mydos80-hwtest-results/<date>-<time>-<name>/` (drag it into the box below;
-        with E02, please keep the block of letters at its end: it is the same measurements
-        for the analysis tools).
+        with E02 and E03, please keep the block of letters at its end: it is the same
+        measurements for the analysis tools).
         Issues are public: the report contains no ROM or disk content and no user or computer
         name, but please check the notes you typed. Do not upload ROM images or disk images.
   - type: dropdown
@@ -21,6 +21,10 @@ body:
         - Self-test only (no hardware)
         - Real Model 4P, drives empty
         - Real Model 4P, with a disk in a drive
+        - Real Model III, drives empty
+        - Real Model III, with a disk in a drive
+        - Real Model 4 or Gate Array Model 4 (Model III mode), drives empty
+        - Real Model 4 or Gate Array Model 4 (Model III mode), with a disk in a drive
         - Something else (explain below)
     validations:
       required: true
@@ -29,7 +33,7 @@ body:
     attributes:
       label: Tester version
       description: The output of `./mydos80-hwtest version`.
-      placeholder: MyDOS/80 HWLINK Tester 0.2.0-E02 (packaged)
+      placeholder: MyDOS/80 HWLINK Tester 0.3.0-E03 (packaged)
     validations:
       required: true
   - type: input
@@ -55,4 +59,4 @@ body:
     id: observed
     attributes:
       label: What you saw
-      description: What the 4P's screen showed (a photo is welcome), anything you heard (drive noises), where it stopped, anything confusing in the instructions.
+      description: What the TRS-80's screen showed (a photo is welcome), anything you heard (drive noises), where it stopped, anything confusing in the instructions.

@@ -1,0 +1,34 @@
+MyDOS/80 HWLINK Tester 0.3.0-E03 - sharing reports
+===================================================
+
+WHAT TO SEND
+- REPORT.txt from the results folder (~/mydos80-hwtest-results/...): one
+  text file. It holds the tester's version, the machine and its mode,
+  the measurements and the findings, and at its end a data block (letters
+  and digits) that repeats the measurements for the analysis tools.
+- Nothing else is needed. The results folder's other files are kept for
+  you and for a later `followup`.
+
+WHAT IS IN IT, AND WHAT IS NOT
+- In it: the TRS-80's measured behaviour (clock, memory, video,
+  keyboard, interrupts, floppy controller and drive status, the sector
+  IDs and a status per sector read), your Linux version and Python
+  version, the serial adapter's kind, and the label and notes you typed.
+- Not in it: any disk content (only a status and a checksum per sector),
+  any ROM content, your user name or home directory.
+- If your label or notes contain a name or call sign you do not want to
+  share, edit those two lines before sending; the data block repeats
+  them (leave it out in that case and say so).
+
+HOW
+- E-mail or attach REPORT.txt as you agreed with Jim; for an issue on
+  the release page, paste it as an attachment, not inline.
+
+COMPARING
+- ./mydos80-hwtest compare A B    two of your results side by side
+- ./mydos80-hwtest fidelity A B   the same measurements over several
+  results and the recorded emulator values;
+  --markdown fidelity.md           writes them without labels, notes,
+                                   device names or paths: suitable for
+                                   sharing (for example with an emulator's
+                                   authors, when Jim asks for it).
