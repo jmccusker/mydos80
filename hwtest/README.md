@@ -277,11 +277,12 @@ serial line at 9600 baud.
        ./mydos80-hwtest basic-loader --machine m3 --out loader.txt
 
    (or `--machine m4`; the menu's entry 8 shows it too). Print
-   `loader.txt` or keep it on screen. The same text is in the package as
-   `docs/BASIC_LOADER.txt` and here: [E03/BASIC_LOADER.txt](E03/BASIC_LOADER.txt).
-   Use the program of the release you run: its DATA lines are that
-   release's receiver, and the checksum in line 20 catches a typing
-   mistake.
+   `loader.txt` or keep it on screen: the program with that machine's
+   steps. The same program, with the steps for both machines, is in the
+   package as `docs/BASIC_LOADER.txt` and here:
+   [E03/BASIC_LOADER.txt](E03/BASIC_LOADER.txt). Use the program of the
+   release you run: its DATA lines are that release's receiver, and the
+   checksum in line 20 catches a typing mistake.
 2. Start `./mydos80-hwtest run --machine m3` (or `m4`) and follow it.
 3. **On the TRS-80:** switch on (or press RESET) with **no disk in the
    drives**. At *Diskette?* press **BREAK**. At *Cass?* press **ENTER**.
