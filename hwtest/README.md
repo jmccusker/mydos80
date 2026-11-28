@@ -493,7 +493,12 @@ instead.) `./mydos80-hwtest bundle DIR` packs a whole results folder as
 | `./mydos80-hwtest run --no-adaptive` | **E02.** No automatic follow-up |
 | `--results DIR` (before the command) | another results folder than `~/mydos80-hwtest-results` |
 
+<a id="13-moving-from-e01-to-e02"></a>
+
 ## 14. Moving from E01 or E02 to E03
+
+(This section also answers the E02 release page's link "Moving from E01
+to E02": the steps are the same for every older release.)
 
 **There is no hurry.** If you are part-way through a series of tests with
 E01 or E02, finish it with that release first: both stay available
