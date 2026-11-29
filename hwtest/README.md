@@ -415,7 +415,8 @@ nothing is wrong with the machine. A Model 4 report likewise says once,
 as INFO, that native Model 4 mode was not tested. Some explanations name
 the project's internal records (for example `KU-114` or
 `docs/HWLINK_MODEL4.md`); those are development notes, not files in the
-package.
+package. E04's explanation for native Model 4 mode still says "E03 tests
+a Model 4 in its Model III mode": the same is true of E04.
 
 ## 10. Findings, follow-ups and comparisons
 
