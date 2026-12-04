@@ -8,36 +8,7 @@ what you find.
 
 > **The MyDOS/80 source code is not published here** and is not licensed
 > under an open-source license. This repository distributes evaluation disk
-> images, the HWLINK hardware tester, and documentation.
-
-## The HWLINK Tester (experimental)
-
-**[HWLINK Tester 0.4.0-E04](https://github.com/jmccusker/mydos80/releases/tag/hwtest-v0.4.0-e04)**
-is a Linux program (Fedora or Ubuntu, Python 3.10+, no development tools
-needed) that checks a **real TRS-80 Model III, Model 4 or Model 4P** over
-a serial cable and writes one plain-text report with its own findings:
-the serial link, CPU, memory, video, keyboard and, **read only**, the
-floppy controller and drives. It never writes to a disk and installs
-nothing on the TRS-80. **New testers: start with E04**, a corrective
-release of E03: on a Model III or Model 4, **hold BREAK while you switch
-on or reset** to reach ROM BASIC for the typed start (the Model 4P still
-uses its ROM serial loader, RIGHT SHIFT at RESET); the seek checks now
-tell verified, retried, off-track and unchecked seeks apart. **Native
-Model 4 mode is not supported.**
-[E03](https://github.com/jmccusker/mydos80/releases/tag/hwtest-v0.3.0-e03),
-[E02](https://github.com/jmccusker/mydos80/releases/tag/hwtest-v0.2.0-e02)
-and [E01](https://github.com/jmccusker/mydos80/releases/tag/hwtest-v0.1.0-e01)
-remain available unchanged; they are not needed first.
-
-> **EXPERIMENTAL: not yet validated on physical hardware.** It has passed
-> its tests against simulated machines on Ubuntu and Fedora, and its
-> corrected Model III start has run on the trs80gp emulator; it has not
-> yet run on a real Model III, Model 4 or Model 4P. The first real runs
-> are what it is for. Failed or unexpected results are just as valuable
-> as successes: please report them.
-
-Installation, use, the BASIC start, upgrading from an earlier release and
-reporting: **[hwtest/README.md](hwtest/README.md)**.
+> images and documentation only.
 
 **Evaluation license, in short** ([NOTICE.md](NOTICE.md) is the full
 text): you may download and run MyDOS/80, keep personal backup copies
@@ -160,8 +131,7 @@ Every report helps, and **a failure or an unexpected result is just as
 useful to me as a success**.
 
 Open an issue in this repository and choose the matching form: a bug
-report, a feature request, a hardware compatibility report, or an
-**HWLINK tester report** (attach the tester's `REPORT.txt`). For a
+report, a feature request, or a hardware compatibility report. For a
 question, open a blank issue. [REPORTING.md](REPORTING.md) says what makes a
 report easy to reproduce.
 
