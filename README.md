@@ -51,23 +51,16 @@ permission: please link to this repository's Releases page instead.
 ## Status
 
 MyDOS/80 is in development. **The current evaluation release is 0.10
-RC4, EMULATOR-VALIDATED ONLY** (see its release page). It corrects the
-filesystem defects for which 0.10 RC3 was withdrawn on 2026-11-22.
-Evaluation releases are for emulators: they are tested in the trs80gp
-emulator, not qualified on real hardware. Commands, screens and the
-native disk format may still change.
-
-> **Not validated on real hardware.** RC4 has not been tested on a real
-> TRS-80, on real one- or two-sided floppy drives, or with its disks'
-> track layout ("B") on real media. Its two-sided system disk and that
-> track layout are experimental on real hardware.
+RC5** (see its release page). Commands, screens and the native disk
+format may still change.
 
 | | |
 |---|---|
-| Current release | 0.10 RC4 (EMULATOR-VALIDATED ONLY); 0.10 RC3 was withdrawn on 2026-11-22 |
-| Tested in | 16 scripted sessions in a patched build of trs80gp 2.5.8 on Linux; 8 sessions through the Windows launcher with the public trs80gp 2.5.8 on Windows 11 |
-| Machines | Model III; Model 4 in Model III mode (the Model 4P is not part of RC4) |
-| Real hardware | not qualified: no real TRS-80, floppy drive or media (see below) |
+| Current release | 0.10 RC5, the only evaluation release available; 0.10 RC4 (2026-11-23) is superseded and no longer distributed; 0.10 RC3 was withdrawn on 2026-11-22 |
+| Tested in | 26 scripted sessions in a patched build of trs80gp 2.5.8 on Linux; 5 sessions through the Windows launcher with the public trs80gp 2.5.8 on Windows 11 |
+| Real hardware | tested on a physical Model 4P (one-sided drives and a Gotek): COPY, FORMAT, writes interrupted by RESET, and the release's own system disk image (that last test performed and reported by the developer, without photographs or timings) |
+| Not tested | two-sided physical floppies; a Model III or a Model 4 GA with this release; a physical hard disk; recovery after a power loss |
+| Machines | Model III; Model 4 and 4P in Model III mode (the 4P needs its Model III ROM image loaded first; no ROM is included) |
 
 ## What it does
 
@@ -90,7 +83,7 @@ native disk format may still change.
 ## The evaluation release
 
 Each release is a ZIP file on this repository's **Releases** page.
-0.10 RC4 holds:
+0.10 RC5 holds:
 
 - fifteen disk images (DMK): a two-sided system disk with everything
   installed, a two-sided system disk with the standard packages and a
@@ -99,14 +92,13 @@ Each release is a ZIP file on this repository's **Releases** page.
   tools, holding only text files), and three example disks that show how
   errors are reported and how a damaged system disk is recovered;
 - two books (searchable PDF): the *User's Manual* and *Under the Hood*
-  (the system architecture), edition 1.10;
+  (the system architecture), edition 1.11, written for this release;
 - a Quick Start, guided tests, release notes, known limitations, a
   feedback form, and a Windows launcher that starts trs80gp on fresh,
   checked copies of the disks.
 
-Its boot screen reads "RC4 CANDIDATE C2": the disk images are exactly
-the release candidate that passed the emulator sessions, unchanged
-(the release notes explain).
+Its boot screen reads "MYDOS/80 EVALUATION RELEASE 0.10 RC5 - not for
+real work".
 
 No ROM images and no other publishers' DOS files are included.
 
@@ -125,7 +117,7 @@ No ROM images and no other publishers' DOS files are included.
 The public trs80gp 2.5.8 has a known floppy-timing fault that can show
 as an occasional "Disk read error" (`KNOWN_LIMITATIONS.txt`). The macOS
 steps follow trs80gp's own documentation and were not run (I had no Mac
-to test on). The Guided Tour book of RC3 has not been redone for RC4.
+to test on). The Guided Tour book of RC3 has not been redone.
 
 ## Please read: experimental software
 
@@ -138,24 +130,29 @@ trs80gp writes every change straight back into the image file you give it,
 so always start it on copies (the Windows launcher makes them for you).
 
 > **Windows: trs80gp may occasionally crash when it closes.** In one of
-> eight scripted Windows sessions the public trs80gp 2.5.8 closed with a
-> Windows error at the very end, after everything had been saved;
-> repeated three times, it did not recur, and the disks were identical in
-> every run. It is a fault of the emulator on Windows, not of MyDOS/80.
+> RC4's eight scripted Windows sessions the public trs80gp 2.5.8 closed
+> with a Windows error at the very end, after everything had been saved;
+> it did not recur in three repetitions or in RC5's five Windows
+> sessions, and the disks were identical in every run. It is a fault of
+> the emulator on Windows, not of MyDOS/80.
 > If trs80gp closes with an error, start it again on the same run folder
 > (`Start-MyDOS80.ps1 -RunFolder <folder>`) and check your files with
 > DIR. Keep using disposable copies of the disk images.
 
 ### Real hardware
 
-MyDOS/80's earlier hardware test disks have run on real Model III
-machines, but **this release has not been qualified on real hardware**:
-not on a real TRS-80, not on real one- or two-sided floppy drives and not
-on real media. Its two-sided system disk and its disks' track layout are
-experimental on real hardware.
-If you try it on a real TRS-80, use only disposable floppies (writing an
-image erases the whole disk), never an original or irreplaceable disk,
-and please tell me exactly what happened, especially if it failed.
+0.10 RC5's code was tested on one physical Model 4P with one-sided drives
+and a Gotek floppy emulator: COPY, FORMAT, FSCK, programs and their
+return, and three writes interrupted by RESET (each left only space that
+`FSCK -R` gives back, never a damaged or partial file). The release's
+own one-sided system disk image was then started and used on that 4P by
+me at the keyboard; I report that test without photographs or timings.
+**Not tested:** two-sided physical floppies, a Model III or a Model 4 GA
+with this release, a physical hard disk, recovery after a power loss. On
+real hardware prefer the one-sided system disk, use only disposable
+floppies (writing an image erases the whole disk), never an original or
+irreplaceable disk, and please tell me exactly what happened, especially
+if it failed.
 
 ## Reporting problems and results
 
