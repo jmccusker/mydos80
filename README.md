@@ -1,5 +1,5 @@
 > [!CAUTION]
-> **RC5 users:** Please read the [December 12, 2026 Safety Advisory](https://github.com/jmccusker/mydos80/blob/5b684999fd8c95fd88a4405a9999a5cd37d8473b/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md) before using RC5 to modify or repair disks containing valuable data.
+> **RC5 users:** Please read the [December 12, 2026 Safety Advisory](https://github.com/jmccusker/mydos80/blob/main/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md) before using RC5 to modify or repair disks containing valuable data.
 
 # MyDOS/80
 
