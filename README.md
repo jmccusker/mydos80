@@ -40,6 +40,9 @@ format may still change.
 
 - **Its own filesystem, MNFS**, with directories, longer names, file dates
   and writes designed to leave the disk consistent if interrupted.
+  The format (a draft) is described for developers, with test images, at
+  https://github.com/jmccusker/mnfs (MIT licence; MyDOS/80 itself keeps
+  its own license).
 - **Traditional TRS-80 disks**: reads LDOS 5, TRSDOS 1.3, TRSDOS 6 /
   LS-DOS 6, NEWDOS/80 and MultiDOS disks, and lets you change disks without
   restarting. Writing is limited and experimental: files on LDOS 5 and
