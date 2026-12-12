@@ -1,5 +1,9 @@
 # MyDOS/80 0.10 RC5: safety advisory, December 12, 2026
 
+**Revision 2, December 12, 2026.** Added: problem 6, FSCK -R on a disk that another system uses now.
+Nothing else has changed. Revision 1 is kept at
+https://github.com/jmccusker/mydos80/blob/5b684999fd8c95fd88a4405a9999a5cd37d8473b/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md
+
 This advisory extends the warning posted with the RC5 release. Everything in that warning still
 applies.
 
@@ -15,11 +19,15 @@ applies.
 4. **Do not change a disk or a Gotek image while a program is using it**, and do not swap between
    two copies of one volume between the steps of one job.
 5. **Do not take a missing "Result:" line from FSCK as "clean".**
+6. **Do not run FSCK -R on a disk of another system** (LDOS, TRSDOS and so on), least of all on one
+   that was a MyDOS/80 disk before. FSCK -R can write the old MyDOS/80 volume back over it. Look at
+   the disk with DIR first. That DIR calls a disk MNFS does not mean that a repair is safe: rule 1
+   still applies.
 
 If you meet one of these: keep the original disk or disk image as it is, and write-protect it. Do
 not run FSCK -R, FORMAT or MKFS on it. Then follow "Getting your files back" below.
 
-The filesystem defects in problems 1, 2, 3 and 5 were shown in a simulator, not on real hardware.
+The filesystem defects in problems 1, 2, 3, 5 and 6 were shown in a simulator, not on real hardware.
 The one hardware observation, in problem 4, is about changing a Gotek image during a command. RC5's
 own files are unchanged. Corrections are planned for RC6, without a date.
 
@@ -187,9 +195,37 @@ disk, copy your files off with NCP, and check the copies.
 **How it was found.** Simulator, RC5's own code (a disk with a file size past its pieces); the cause
 is read from the code.
 
+## 6. FSCK -R on a disk that another system uses now (data loss)
+
+**What happens.** A native volume keeps a second copy of its first block in the disk's last block.
+If the disk is used for another system later, and was not completely formatted in between, that old
+copy can still be there. RC5's FSCK accepts it even when DIR shows the disk as, for example, LDOS 5.
+If enough of the old volume has also survived, FSCK -R repairs the old volume: it writes over the
+first block of the disk and others, and ends with "Result: clean". The other system's disk can then
+no longer be used as such.
+
+**When.** It takes a disk that still holds most of an old MyDOS/80 volume: for example a disk image
+in which a program wrote only the sectors that the new system needs. A complete format of all tracks
+by the other system removes the old copy. In our tests with little of the old volume left, FSCK -R
+wrote nothing.
+
+**How to recognise it.** DIR shows another system's disk, but FSCK reports an MNFS volume, with an
+old volume name and "(read from its backup superblock)".
+
+**What to do.**
+- Run DIR on the disk first. If DIR shows another system, do not run FSCK -R on it.
+- DIR is only a first look. If it shows an MNFS disk, that does not make FSCK -R safe: do not run it
+  on a disk that holds valuable files (problem 1).
+- If it has happened, stop. Keep the disk and make an image of it. Not much is overwritten (8 blocks
+  in our test; another disk can differ), so some files may be recoverable with the other system's
+  tools, from a copy.
+
+**How it was found.** Simulator, RC5's own code (an LDOS 5 disk over an old native volume). Other
+systems' disks were not tried. Not run on real hardware.
+
 ## What is not affected, as far as shown
 
-- FSCK without -R writes nothing. Its findings can be wrong (problems 1, 4 and 5).
+- FSCK without -R writes nothing. Its findings can be wrong (problems 1, 4, 5 and 6).
 - COPY within one drive, TYPE, and NCP's reading of a fragmented file: no failure was shown.
 
 "As far as shown" means in the simulator and the test harness. None of this has been run on
@@ -222,6 +258,6 @@ RC5's published texts cannot be changed. Please read these sentences as correcte
 
 ## Corrections and RC5's files
 
-Corrections for the FSCK extents, COPY's source, FSCK's verdict line, NCP's messages and the checks
-of disks and copies are planned for RC6, which has no date. RC5's files are unchanged and will not
+Corrections for the FSCK extents, COPY's source, FSCK's verdict line, FSCK on other systems' disks,
+NCP's messages and the checks of disks and copies are planned for RC6, which has no date. RC5's files are unchanged and will not
 be changed. If you need help with a disk, contact me.
