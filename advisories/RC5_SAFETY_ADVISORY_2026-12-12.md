@@ -1,8 +1,10 @@
 # MyDOS/80 0.10 RC5: safety advisory, December 12, 2026
 
-**Revision 2, December 12, 2026.** Added: problem 6, FSCK -R on a disk that another system uses now.
-Nothing else has changed. Revision 1 is kept at
-https://github.com/jmccusker/mydos80/blob/5b684999fd8c95fd88a4405a9999a5cd37d8473b/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md
+**Revision 3, December 12, 2026.** Added: problem 7, FSCK -T and MKFS -T in drives :2 and :3; and, in
+problem 6, the other systems for which it has been shown. Nothing else has changed. Earlier
+revisions are kept:
+[revision 1](https://github.com/jmccusker/mydos80/blob/5b684999fd8c95fd88a4405a9999a5cd37d8473b/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md),
+[revision 2](https://github.com/jmccusker/mydos80/blob/fc77615dfc90579c6affa6bfa3fb72ed7c62990c/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md).
 
 This advisory extends the warning posted with the RC5 release. Everything in that warning still
 applies.
@@ -23,11 +25,14 @@ applies.
    that was a MyDOS/80 disk before. FSCK -R can write the old MyDOS/80 volume back over it. Look at
    the disk with DIR first. That DIR calls a disk MNFS does not mean that a repair is safe: rule 1
    still applies.
+7. **Use FSCK -T and MKFS -T only in drives :0 and :1.** In /FD2 and /FD3 they do not work:
+   FSCK -T calls a good disk damaged, and MKFS -T stops part way.
 
 If you meet one of these: keep the original disk or disk image as it is, and write-protect it. Do
 not run FSCK -R, FORMAT or MKFS on it. Then follow "Getting your files back" below.
 
-The filesystem defects in problems 1, 2, 3, 5 and 6 were shown in a simulator, not on real hardware.
+The filesystem defects in problems 1, 2, 3, 5 and 6 were shown in a simulator, problem 7 in an
+emulator; none of them on real hardware.
 The one hardware observation, in problem 4, is about changing a Gotek image during a command. RC5's
 own files are unchanged. Corrections are planned for RC6, without a date.
 
@@ -220,8 +225,30 @@ old volume name and "(read from its backup superblock)".
   in our test; another disk can differ), so some files may be recoverable with the other system's
   tools, from a copy.
 
-**How it was found.** Simulator, RC5's own code (an LDOS 5 disk over an old native volume). Other
-systems' disks were not tried. Not run on real hardware.
+**How it was found.** Simulator, RC5's own code (an LDOS 5 disk over an old native volume). Later
+build, same code: TRSDOS 6, NEWDOS/80 and MultiDOS disks were overwritten too; on a TRSDOS 1.3 disk
+nothing was written. Not run on real hardware.
+
+## 7. FSCK -T and MKFS -T in drives :2 and :3
+
+These are the tools for traditional disks. They are not on RC5's system disks; you have them only if
+you installed them with SETUP ADD.
+
+**What happens.** RC5 can handle the special marks of a traditional disk's directory only in the
+first two drives.
+- **FSCK -T** of a good disk in /FD2 or /FD3 says "The GAT cannot be read: not checked further" and
+  "Result: damaged". It writes nothing, with -R either.
+- **MKFS -T** in /FD2 or /FD3, after you have typed YES, stops with "MKFS failed after 1 blocks
+  written". It was going to erase the disk, but it has changed only two blocks. An old LDOS disk can
+  then no longer be read. An old native disk still lists its files, but a file that used the second
+  block is wrong, and FSCK -R does not show it.
+
+**What to do.** Use both tools only in :0 or :1. If FSCK -T called a disk in /FD2 or /FD3 damaged,
+check it again in :1. After a failed MKFS -T do not run FSCK -R and do not trust the files on that
+disk: copy what you need to another disk and compare it with another copy.
+
+**How it was found.** RC5's own disks in the public trs80gp 2.5.8. In drive :1 both tools worked.
+Not run on real hardware.
 
 ## What is not affected, as far as shown
 
@@ -259,5 +286,5 @@ RC5's published texts cannot be changed. Please read these sentences as correcte
 ## Corrections and RC5's files
 
 Corrections for the FSCK extents, COPY's source, FSCK's verdict line, FSCK on other systems' disks,
-NCP's messages and the checks of disks and copies are planned for RC6, which has no date. RC5's files are unchanged and will not
-be changed. If you need help with a disk, contact me.
+the traditional tools' drives, NCP's messages and the checks of disks and copies are planned for
+RC6, which has no date. RC5's files are unchanged and will not be changed. If you need help with a disk, contact me.
