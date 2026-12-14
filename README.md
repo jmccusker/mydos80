@@ -1,6 +1,3 @@
-> [!CAUTION]
-> **RC5 users:** Please read the [December 12, 2026 Safety Advisory](https://github.com/jmccusker/mydos80/blob/main/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md) before using RC5 to modify or repair disks containing valuable data.
-
 # MyDOS/80
 
 MyDOS/80 is a new, experimental disk operating system for the TRS-80
@@ -22,36 +19,45 @@ welcome. You may not redistribute it, in original or modified form,
 set up mirrors, or distribute it commercially without my prior written
 permission: please link to this repository's Releases page instead.
 
+> [!CAUTION]
+> **If you have 0.10 RC5** (still downloadable): read its [safety
+> advisory](https://github.com/jmccusker/mydos80/blob/main/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md) before you use it on a disk that holds
+> files you care about. Do not run FSCK -R on such a disk or on a disk
+> another system uses, do not use COPY
+> to take a fragmented native file to another drive, and do not rely on
+> NCP's "Target unchanged". 0.10 RC6 corrects these defects; RC5's files
+> are unchanged.
+
 ## Status
 
-MyDOS/80 is in development. **The current evaluation release is 0.10
-RC5** (see its release page). Commands, screens and the native disk
-format may still change.
+MyDOS/80 is in development. **The newest evaluation release is 0.10 RC6**
+(see its release page); 0.10 RC5 is still available, with the safety
+advisory above. Commands, screens and the native disk format may still
+change.
 
 | | |
 |---|---|
-| Current release | 0.10 RC5, the only evaluation release available; 0.10 RC4 (2026-11-23) is superseded and no longer distributed; 0.10 RC3 was withdrawn on 2026-11-22 |
-| Tested in | 26 scripted sessions in a patched build of trs80gp 2.5.8 on Linux; 5 sessions through the Windows launcher with the public trs80gp 2.5.8 on Windows 11 |
-| Real hardware | tested on a physical Model 4P (one-sided drives and a Gotek): COPY, FORMAT, writes interrupted by RESET, and the release's own system disk image (that last test performed and reported by the developer, without photographs or timings) |
+| Newest release | 0.10 RC6; 0.10 RC5 is still downloadable (see the caution above); 0.10 RC4 (2026-11-23) is superseded and no longer distributed; 0.10 RC3 was withdrawn on 2026-11-22 |
+| Tested in | 35 scripted sessions in a patched build of trs80gp 2.5.8 (by George Phillips and Peter Phillips) on Linux, 15 of them also in the public trs80gp 2.5.8; five more, through the Windows launcher, in the public Windows build on Windows 11 |
+| Real hardware | On one real Model 4P (a Gotek as drive 0, a one-sided floppy drive as drive 1) RC6's Model 4P system formatted, copied and checked disks, ran programs, wrote disks of four other DOSes and installed packages with SETUP; copies stopped midway left sound disks, and the keyboard worked. Its one-sided Model III system formatted, copied and checked disks on the same machine. Most of this ran on test disks: these disks' programs with a serial test program in the place of one module. The Model 4P disk was also started and used as it ships. |
 | Not tested | two-sided physical floppies; a Model III or a Model 4 GA with this release; a physical hard disk; recovery after a power loss |
-| Machines | Model III; Model 4 and 4P in Model III mode (the 4P needs its Model III ROM image loaded first; no ROM is included) |
+| Machines | Model III; Model 4 and 4P in Model III mode (there the 4P needs its Model III ROM image loaded first; no ROM is included). A separate Model 4P system disk starts MyDOS/80 on the 4P by itself, without that ROM image. |
 
 ## What it does
 
 - **Its own filesystem, MNFS**, with directories, longer names, file dates
   and writes designed to leave the disk consistent if interrupted.
-  The format (a draft) is described for developers, with test images, at
-  https://github.com/jmccusker/mnfs (MIT licence; MyDOS/80 itself keeps
-  its own license).
 - **Traditional TRS-80 disks**: reads LDOS 5, TRSDOS 1.3, TRSDOS 6 /
   LS-DOS 6, NEWDOS/80 and MultiDOS disks, and lets you change disks without
   restarting. Writing is limited and experimental: files on LDOS 5 and
-  TRSDOS 1.3 disks can be written in drives 0 and 1 only; TRSDOS 6,
-  NEWDOS/80 and MultiDOS disks are read only.
+  TRSDOS 1.3 disks can be written in drives 0 and 1 only; TRSDOS 6 /
+  LS-DOS 6, NEWDOS/80 and MultiDOS disks are read only until you add an
+  optional package from the Modules-DOS disk (not for MultiDOS 2.0 disks).
 - **A modular system**: a small essential core, with optional packages
   (the clock, time zones, screen savers, the MED editor, native tools and
-  more) installed from a module disk with `SETUP` or the full-screen
-  `SETUP MENU`, which also installs what each package needs.
+  more) installed from a module disk with `SETUP`, with two drives or one,
+  or with the full-screen `SETUP MENU` (two drives), which also installs
+  what each package needs.
 - **A shell** with HELP, DIR, CD, TYPE, COPY, MKDIR, REN, DEL, ASSIGN,
   command history and name completion; up to eight drives.
 - **Programs**: native MyDOS/80 programs and simple traditional /CMD
@@ -60,21 +66,25 @@ format may still change.
 ## The evaluation release
 
 Each release is a ZIP file on this repository's **Releases** page.
-0.10 RC5 holds:
+0.10 RC6 holds:
 
-- fifteen disk images (DMK): a two-sided system disk with everything
-  installed, a two-sided system disk with the standard packages and a
-  one-sided one, a module disk for each, native sample and practice
-  disks, sample disks in five traditional formats (made with my own
-  tools, holding only text files), and three example disks that show how
-  errors are reported and how a damaged system disk is recovered;
+- twenty-one disk images (DMK): a two-sided system disk with every
+  supported package installed, a two-sided one with the standard packages,
+  a one-sided one and the Model 4P's own; module disks for the two-sided,
+  the one-sided and the Model 4P system disks, and for each a second one
+  with the experimental packages that write other DOSes' disks; native
+  sample and practice disks, sample disks in five traditional formats (made with my own
+  tools, holding only text files), and four example disks that show how
+  errors are reported, how a damaged system disk is recovered, and a disk of
+  files stored in many pieces (7 and 66);
 - two books (searchable PDF): the *User's Manual* and *Under the Hood*
-  (the system architecture), edition 1.11, written for this release;
+  (the system architecture), documentation edition 1.12,
+  written for this release;
 - a Quick Start, guided tests, release notes, known limitations, a
   feedback form, and a Windows launcher that starts trs80gp on fresh,
   checked copies of the disks.
 
-Its boot screen reads "MYDOS/80 EVALUATION RELEASE 0.10 RC5 - not for
+Its boot screen reads "MYDOS/80 EVALUATION RELEASE 0.10 RC6 - not for
 real work".
 
 No ROM images and no other publishers' DOS files are included.
@@ -83,7 +93,8 @@ No ROM images and no other publishers' DOS files are included.
 
 1. Download the release ZIP from **Releases** and check its SHA-256
    against the one on the release page.
-2. Get trs80gp 2.5.8 from its author's site, http://48k.ca/trs80gp.html
+2. Get trs80gp 2.5.8, by George Phillips and Peter Phillips, from its
+   authors' site, http://48k.ca/trs80gp.html
    (one download with the Windows, Linux and macOS builds).
 3. Unpack the release and read `QUICK_START.txt`: which disk goes in
    which drive, how to start it on Windows (the launcher) or on Linux
@@ -109,8 +120,8 @@ so always start it on copies (the Windows launcher makes them for you).
 > **Windows: trs80gp may occasionally crash when it closes.** In one of
 > RC4's eight scripted Windows sessions the public trs80gp 2.5.8 closed
 > with a Windows error at the very end, after everything had been saved;
-> it did not recur in three repetitions or in RC5's five Windows
-> sessions, and the disks were identical in every run. It is a fault of
+> it did not recur in three repetitions or in the five Windows
+> sessions each of RC5 and RC6, and the disks were identical in every run. It is a fault of
 > the emulator on Windows, not of MyDOS/80.
 > If trs80gp closes with an error, start it again on the same run folder
 > (`Start-MyDOS80.ps1 -RunFolder <folder>`) and check your files with
@@ -118,18 +129,27 @@ so always start it on copies (the Windows launcher makes them for you).
 
 ### Real hardware
 
-0.10 RC5's code was tested on one physical Model 4P with one-sided drives
-and a Gotek floppy emulator: COPY, FORMAT, FSCK, programs and their
-return, and three writes interrupted by RESET (each left only space that
-`FSCK -R` gives back, never a damaged or partial file). The release's
-own one-sided system disk image was then started and used on that 4P by
-me at the keyboard; I report that test without photographs or timings.
+On one real Model 4P (a Gotek as drive 0, a one-sided floppy drive as drive
+1) RC6's Model 4P system formatted, copied and checked disks, ran programs,
+wrote disks of four other DOSes and installed packages with SETUP; copies
+stopped midway left sound disks, and the keyboard worked. Its one-sided
+Model III system formatted, copied and checked disks on the same machine.
+Most of this ran on test disks: these disks' programs with a serial test
+program in the place of one module. The Model 4P disk was also started and
+used as it ships.
+
 **Not tested:** two-sided physical floppies, a Model III or a Model 4 GA
-with this release, a physical hard disk, recovery after a power loss. On
-real hardware prefer the one-sided system disk, use only disposable
+with this release, a physical hard disk, recovery after a power loss.
+On real hardware prefer the one-sided system disk, use only disposable
 floppies (writing an image erases the whole disk), never an original or
 irreplaceable disk, and please tell me exactly what happened, especially
 if it failed.
+
+### The MNFS developer package
+
+MyDOS/80's own filesystem, MNFS, has a separate developer package with a
+specification, a reference reader and test disk images:
+https://github.com/jmccusker/mnfs
 
 ## Reporting problems and results
 
