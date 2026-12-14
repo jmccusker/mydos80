@@ -20,24 +20,23 @@ set up mirrors, or distribute it commercially without my prior written
 permission: please link to this repository's Releases page instead.
 
 > [!CAUTION]
-> **If you have 0.10 RC5** (still downloadable): read its [safety
+> **If you have 0.10 RC5** (no longer distributed): read its [safety
 > advisory](https://github.com/jmccusker/mydos80/blob/main/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md) before you use it on a disk that holds
 > files you care about. Do not run FSCK -R on such a disk or on a disk
 > another system uses, do not use COPY
 > to take a fragmented native file to another drive, and do not rely on
-> NCP's "Target unchanged". 0.10 RC6 corrects these defects; RC5's files
-> are unchanged.
+> NCP's "Target unchanged". 0.10 RC6 corrects these defects: please use it
+> instead.
 
 ## Status
 
-MyDOS/80 is in development. **The newest evaluation release is 0.10 RC6**
-(see its release page); 0.10 RC5 is still available, with the safety
-advisory above. Commands, screens and the native disk format may still
-change.
+MyDOS/80 is in development. **The current evaluation release is 0.10 RC6**
+(see its release page). Commands, screens and the native disk format may
+still change.
 
 | | |
 |---|---|
-| Newest release | 0.10 RC6; 0.10 RC5 is still downloadable (see the caution above); 0.10 RC4 (2026-11-23) is superseded and no longer distributed; 0.10 RC3 was withdrawn on 2026-11-22 |
+| Current release | 0.10 RC6, the only evaluation release available; 0.10 RC5 (2026-12-03, see the caution above) and 0.10 RC4 (2026-11-23) are superseded and no longer distributed; 0.10 RC3 was withdrawn on 2026-11-22 |
 | Tested in | 35 scripted sessions in a patched build of trs80gp 2.5.8 (by George Phillips and Peter Phillips) on Linux, 15 of them also in the public trs80gp 2.5.8; five more, through the Windows launcher, in the public Windows build on Windows 11 |
 | Real hardware | On one real Model 4P (a Gotek as drive 0, a one-sided floppy drive as drive 1) RC6's Model 4P system formatted, copied and checked disks, ran programs, wrote disks of four other DOSes and installed packages with SETUP; copies stopped midway left sound disks, and the keyboard worked. Its one-sided Model III system formatted, copied and checked disks on the same machine. Most of this ran on test disks: these disks' programs with a serial test program in the place of one module. The Model 4P disk was also started and used as it ships. |
 | Not tested | two-sided physical floppies; a Model III or a Model 4 GA with this release; a physical hard disk; recovery after a power loss |
