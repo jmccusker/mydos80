@@ -1,10 +1,12 @@
 # MyDOS/80 0.10 RC5: safety advisory, December 12, 2026
 
-**Revision 3, December 12, 2026.** Added: problem 7, FSCK -T and MKFS -T in drives :2 and :3; and, in
-problem 6, the other systems for which it has been shown. Nothing else has changed. Earlier
-revisions are kept:
+**Revision 4, December 13, 2026.** [0.10 RC6](https://github.com/jmccusker/mydos80/releases/tag/v0.10.0-eval-rc6)
+is published and corrects these problems (the last section says how far); RC5's download has been
+removed. **If you still have RC5 or disks it wrote, everything below still applies to them.** Nothing
+else has changed. Earlier revisions are kept:
 [revision 1](https://github.com/jmccusker/mydos80/blob/5b684999fd8c95fd88a4405a9999a5cd37d8473b/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md),
-[revision 2](https://github.com/jmccusker/mydos80/blob/fc77615dfc90579c6affa6bfa3fb72ed7c62990c/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md).
+[revision 2](https://github.com/jmccusker/mydos80/blob/fc77615dfc90579c6affa6bfa3fb72ed7c62990c/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md),
+[revision 3](https://github.com/jmccusker/mydos80/blob/a26c9fc9b29d9b5627557ce87c4f16113c35c331/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md).
 
 This advisory extends the warning posted with the RC5 release. Everything in that warning still
 applies.
@@ -34,7 +36,7 @@ not run FSCK -R, FORMAT or MKFS on it. Then follow "Getting your files back" bel
 The filesystem defects in problems 1, 2, 3, 5 and 6 were shown in a simulator, problem 7 in an
 emulator; none of them on real hardware.
 The one hardware observation, in problem 4, is about changing a Gotek image during a command. RC5's
-own files are unchanged. Corrections are planned for RC6, without a date.
+own files are unchanged. Use 0.10 RC6 instead.
 
 ## Getting your files back
 
@@ -286,5 +288,7 @@ RC5's published texts cannot be changed. Please read these sentences as correcte
 ## Corrections and RC5's files
 
 Corrections for the FSCK extents, COPY's source, FSCK's verdict line, FSCK on other systems' disks,
-the traditional tools' drives, NCP's messages and the checks of disks and copies are planned for
-RC6, which has no date. RC5's files are unchanged and will not be changed. If you need help with a disk, contact me.
+the traditional tools' drives and NCP's messages are in 0.10 RC6. Disks changed during a command
+are noticed much more often there, not always: rule 4 still applies to RC6. FSCK -R of RC6 still cuts a
+file whose chain really is broken: copy your files off first. RC5's files were not changed; its
+download was removed on December 13, 2026. If you need help with a disk, contact me.
