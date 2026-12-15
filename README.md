@@ -36,7 +36,7 @@ still change.
 
 | | |
 |---|---|
-| Current release | 0.10 RC7; 0.10 RC6 (2026-12-13) is superseded by it; 0.10 RC5 (2026-12-03, see the caution above) and 0.10 RC4 (2026-11-23) are superseded and no longer distributed; 0.10 RC3 was withdrawn on 2026-11-22 |
+| Current release | 0.10 RC7, the only evaluation release available; 0.10 RC6 (2026-12-13), 0.10 RC5 (2026-12-03, see the caution above) and 0.10 RC4 (2026-11-23) are superseded and no longer distributed; 0.10 RC3 was withdrawn on 2026-11-22 |
 | Tested in | 71 scripted sessions in a patched build of trs80gp 2.5.8 (by George Phillips and Peter Phillips) on Linux, 17 of them also in the public trs80gp 2.5.8; five more, through the Windows launcher, in the public Windows build on Windows 11 |
 | Real hardware | On one real Model 4P (a Gotek as drive 0, a one-sided floppy drive as drive 1) the Model 4P system disk of RC7 was started and used as it ships: commands and programs, the 80 x 24 command line, COPY, a full disk, files in many pieces (FSCK -R left them whole), and FORMAT. On the same machine, test disks of RC7's code showed the quicker commands, the Model III ROM image loaded without a restart, and FORMAT -G on one side. The Model III disks and the optional packages of the DOS Modules disks were not tried on real hardware. |
 | Not tested | two-sided physical floppies; 80-track drives; drives 2 and 3 of a real machine; a Model III or a Model 4 GA with this release; a physical hard disk; recovery after a power loss; anything on the DOS Modules disks on real hardware |
