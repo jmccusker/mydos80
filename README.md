@@ -20,6 +20,9 @@ set up mirrors, or distribute it commercially without my prior written
 permission: please link to this repository's Releases page instead.
 
 > [!CAUTION]
+> **If you use any 0.10 evaluation release, RC3 to RC7, including the current RC7:** read the [data-integrity advisory of 2026-12-23](advisories/DATA_INTEGRITY_ADVISORY_2026-12-23.md) before you write to a disk that holds files you care about. All advisories: [advisories](advisories/README.md).
+
+> [!CAUTION]
 > **If you have 0.10 RC5** (no longer distributed): read its [safety
 > advisory](https://github.com/jmccusker/mydos80/blob/main/advisories/RC5_SAFETY_ADVISORY_2026-12-12.md) before you use it on a disk that holds
 > files you care about. Do not run FSCK -R on such a disk or on a disk
