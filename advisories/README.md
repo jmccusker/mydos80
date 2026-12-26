@@ -4,5 +4,5 @@ Dated safety and data-integrity advisories for evaluation releases, newest first
 
 | Date | Advisory | Affects |
 |---|---|---|
-| 2026-12-23 (revision 2, 2026-12-26) | [Data integrity: known ways to lose files](DATA_INTEGRITY_ADVISORY_2026-12-23.md) | 0.10 RC3 to RC7 |
+| 2026-12-23 (revision 3, 2026-12-26) | [Data integrity: known ways to lose files](DATA_INTEGRITY_ADVISORY_2026-12-23.md) | 0.10 RC3 to RC7 |
 | 2026-12-12 (revision 4, 2026-12-13) | [RC5 safety advisory](RC5_SAFETY_ADVISORY_2026-12-12.md) | 0.10 RC5 |
