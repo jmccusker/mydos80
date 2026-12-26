@@ -2,10 +2,15 @@
 
 **Data-integrity advisory, December 23, 2026.** 0.10 RC7 is the only release still offered for download. RC3 to RC6 are no longer offered, but everything said about them applies if you have them or disks they wrote.
 
+**Revision 2, December 26, 2026.** Changes to the text of December 23: new section 8 (two copies of one disk taken for each other); section 4 has new results for `DEL`, `COPY`, `MKDIR` and moving a file with such copies, for the native 4P disk, for LDOS 5 and TRSDOS 1.3 disks, for the disk you copy from, for `SETUP ADD`, for two disks that are not copies of each other, and from a test on a real computer; section 5 has a new result for `MKFS :0`; in "What to do now", step 7 is extended and step 8 is new; the release table has a row for section 8 and a new entry for section 4 on the native 4P disk; "Which disks" names section 8 and the other formats; the statements about real hardware in the introduction, the evidence table and sections 4 and 8 are updated. Nothing else has changed.
+
 **For:** everyone testing MyDOS/80 0.10. RC3 to RC7 are **evaluation releases**: they are for testing, and not meant for the only copy of anything. RC7 is the current one. Corrections are being prepared for the next.
 
 **How we know.** We found these faults by review, and confirmed each one by running the released system disks in a simulated TRS-80, unless a section says otherwise.
-**None of the losses has been reproduced on a real computer.** We do not know how likely any of them is there. RC1 and RC2 were not tested.
+Two things must be kept apart:
+
+- **On a real computer, with a test program:** writing went on into a disk exchanged quickly by hand, with no error (section 4). The program used MyDOS/80's disk code without its disk identity checks, so this shows damage to a real disk at that level.
+- **In simulation only:** every failure of an RC3 to RC7 command described here. **None has been reproduced on a real computer**, and we do not know how likely any of them is there. RC1 and RC2 were not tested.
 
 ## What the evidence is
 
@@ -13,11 +18,11 @@
 |---|---|---|
 | Host simulation | A program on a PC executes the Z80 code and models the machine and its floppy controller. The released disks were used. | Everything in this advisory marked *tested* or *shown*, unless it says otherwise. |
 | Emulator | An independent TRS-80 emulator. | One result: the disk write in section 7, with prepared memory and one instruction changed. |
-| Physical hardware | A real TRS-80. | No fault or loss described here has been reproduced on one, and the precautions were not tried on one for these faults. Two related observations from earlier tests on one Model 4P: a write-protect tab made the drive refuse a write (one test), and an earlier build's clock survived a RESET (section 6). |
+| Physical hardware | A real TRS-80. | **Damage confirmed at diagnostic level only:** a test program without the disk identity checks wrote into a floppy disk exchanged quickly by hand, on one Model 4P (section 4). **No failure of an RC3 to RC7 command** described here has been reproduced on a real computer, and the precautions were not tried on one for these faults. Two other observations on one Model 4P: a write-protect tab made the drive refuse a write (one test), and an earlier build's clock survived a RESET (section 6). |
 
 **What this text does not promise.** The steps below lower the risk of losing files. They do not bring lost files back. Files that are already missing, cut short or replaced may be gone for good; we know of no general way to recover them. If that has happened, write-protect the disk and stop using it for anything new.
 
-**Which disks.** Sections 1 to 5 concern disks in MyDOS/80's own format (MNFS). Section 7 can affect any disk in drive :0.
+**Which disks.** Sections 1 to 5 and 8 concern disks in MyDOS/80's own format (MNFS). Section 4 also concerns disks in other formats that MyDOS/80 writes; this was shown for LDOS 5 and TRSDOS 1.3. Section 7 can affect any disk in drive :0.
 
 ## What to do now
 
@@ -27,7 +32,8 @@
 4. **Check a copy before you delete the original** ("How to check a copy", below). `COPY` ending without a message, `FSCK` saying `Result: clean` and the right size in `DIR` do not prove that the contents are right.
 5. **Do not run `FSCK -R`.** `FSCK` without `-R` is safe: it does not write (section 2).
 6. **Use plain names**: at most 8 letters and digits, starting with a letter, and an extension of at most 3 letters or digits, for example `CHAP01.TXT`. This protects you only where *every* name already in that directory is plain too, and where you type the directories in the path exactly as `DIR` lists them (section 3).
-7. **Change disks only at the prompt, or when MyDOS/80 asks for a disk** (section 4).
+7. **Change disks only at the prompt, or when MyDOS/80 asks for a disk** (section 4). This includes the disk you copy from. Never change one while a program is running, even if the program is only waiting for a key: end the program first (section 8).
+8. **Do not swap between two copies of one disk** (section 8). Every copy of a disk image counts, also two copies of a disk from the release. Restarting MyDOS/80 does not make two copies different. Setting the clock helps in some cases, but does not replace this step.
 
 **How to check a copy.** RC3 to RC7 have no command that compares two files.
 - Text: `TYPE` the original and then the copy, each to its end (ENTER shows the next screen), and compare the two texts. Looking at the copy alone is not a comparison. *Tested, RC3 to RC7: with one block of the copy wrong, `COPY` had said nothing and `FSCK` said `Result: clean`, but `TYPE` showed it. An unreadable block ended `TYPE` with `Disk read error (CRC)`.*
@@ -41,9 +47,10 @@
 | 2. `FSCK -R` damages files | yes | yes | yes | yes | yes | yes |
 | 3. A command uses a different file than you typed | yes | yes | yes | yes | yes | yes |
 | 3. Two files get the same hidden short name | no | yes | yes | yes | yes | yes |
-| 4. Disk changed during a write | yes | yes | yes | yes | yes | not tested |
+| 4. Disk changed during a write | yes | yes | yes | yes | yes | yes (RC7; RC6 not tested) |
 | 5. One drive: the command runs on the system disk | no | no | no | yes | yes | not tested |
 | 6. Writing comes back on after `WRITES OFF` | no | no | no | yes | yes | yes |
+| 8. Two copies of one disk taken for each other | not tested | not tested | not tested | yes | yes | yes (RC7; RC6 not tested) |
 | 7. Start-up fault | not seen in the source; not run | same | same | same | yes; a disk write only with specially prepared memory | start-up goes on; no write found |
 
 The Model III columns were tested with the one-sided system disk (RC3: its only system disk). The two-sided disks and the DOS Modules disks carry the same programs but were not run.
@@ -103,7 +110,25 @@ Nothing is lost when this happens, and nothing is shown. In some directories, ho
 
 **What happens.** If the disk in a drive is exchanged for another MNFS disk while a command is writing, blocks meant for the first disk reach the second. Files on the second disk can be lost, and the command can end without a message.
 
-**When.** A disk changed, or another image selected on a floppy emulator, before the prompt is back. In the simulation the exchange took no time. Whether a real drive or floppy emulator lets a write through during a change was not tested.
+*Shown, RC7, native 4P disk, two different disks:* with an exchange before one of `COPY`'s last writes, the names of the files on the other disk were lost, without a message.
+
+*Shown, RC7, Model III, two disks that are not copies of each other:* RC7 checks the disk after its first write, but the check is weak: about 1 in 256 unrelated MyDOS/80 (native) disk identities may pass it, even though they differ. This is not a 1-in-256 chance at each exchange: whether it passes depends on what the two disks hold, so two disks that pass can do so every time they are exchanged, and two that do not are caught by it. With such a disk, made for the test, exchanged just before the first write, `DEL`, `COPY` and `REN` ran completely on the wrong disk and files there were lost, without a message; `MKFS` erased it and said `Done`. With the other native disks we tried, one block was written and a message appeared. `MKFS` has a further gap: it accepts any exchanged disk whose last sector is the same as the first disk's. A blank disk was exchanged for a disk with data and an unused last sector: `MKFS` erased that disk and said `Done`.
+
+**When.** A disk changed, or another image selected on a floppy emulator, before the prompt is back. In the simulation the exchange took no time.
+
+*Observed on a real Model 4P, with a test program, not with MyDOS/80's commands:* the program used MyDOS/80's code for reading and writing the disk, but without the checks of the disk's identity. One floppy drive was tested; it ejects the disk about an inch when its door opens, and the disk was exchanged by hand. In all three quick exchanges (about 3 seconds) the program went on writing into the other disk and no error was reported. In one of the three each block was also read back, and that did not show it: a read-back reads what was just written to the new disk. In one slower exchange a read ended with a time-out. The program then went on, and 186 blocks were written to the other disk. A time-out is not detection of a changed disk: it says nothing about which disk is in the drive afterwards. This was not a demonstration with RC7's commands: what they do during a change on a real computer has not been tested. Writing during a change of image on a floppy emulator (a Gotek, for example), other drives and the Model III were not tested.
+
+**If the two disks are copies of one disk** (section 8), RC7 notices less. *Shown, RC7, Model III and 4P disks:* with an exchange just before `DEL` starts to write, the file was deleted on the other disk without a message, and that disk's record of free space was then wrong: in one arrangement it listed space as free that a file was still using, so a later write could overwrite that file (that overwriting was not run). `FSCK` without `-R` showed the damage (`Clusters in use but marked free`).
+*Shown, RC7, Model III:* with an exchange while `COPY` was saving a new file, at some points `COPY` wrote its data into the middle of a file on the other disk without a message, and one block then belonged to two files.
+A clock that was set did not prevent damage during `DEL` or `COPY`; it only made more of the cases end with a message.
+
+*Shown, the RC7 build for Model III:* with two such copies, the clock not set and the exchange while the command was running, `DEL`, `COPY` (to a new name, over an existing file, and into a directory), `MKDIR`, and `REN` used to move a file into a directory each wrote to the other disk without a message at some points. In some of these cases files the command never named were lost or altered. We did not test these with the clock set, apart from `DEL` and `COPY` above. Treat every command that writes the same way: the disk must stay in until the prompt is back.
+
+**Disks in other formats.** *Shown, RC7, Model III, with two different LDOS 5 disks and two different TRSDOS 1.3 disks:* `COPY`, `DEL` and `REN` also wrote to the other disk after an exchange. Usually the command then ended with `Another disk is in the drive: CD or ASSIGN again`, which does not say that the other disk may be damaged. With the exchange just before the last write there was no message; for `COPY`, in our test, one file of the other disk was then lost on LDOS 5 and five on TRSDOS 1.3. The other formats were not tested.
+
+**The disk you copy from.** *Shown, RC7, Model III:* another disk was in the source drive for a moment while `COPY` ran, then the first one was back. At many points the copy then held parts of both disks' files, there was no message, and the disk with the copy had no error a check could find. When the other disk stayed in, `COPY` stopped with a message and left no copy, except at the very start, when it copied the other disk's file.
+
+**`SETUP ADD`.** *Shown, RC7, Model III, the system disk in :0 exchanged for another system disk that already had the package:* at many points `SETUP` then removed the package's files from the disk now in the drive and said `Not added (its new files removed)`. It goes by the name, so a file of yours with the same name would go too (by reading the program). At some points it said `SETUP done` although it had written to the other disk; with two copies of one release disk, a file that was not part of the package was lost in this way.
 
 **What to do.** Change disks or images only when the prompt is back, or when MyDOS/80 asks for a disk. *Tested, RC3 to RC7: after a change at the prompt, the next commands worked correctly on the new disk.* Write-protect the disks you only read.
 
@@ -111,7 +136,9 @@ Nothing is lost when this happens, and nothing is shown. In some directories, ho
 
 **What happens.** With one drive, MyDOS/80 asks `Put your disk back in :0, then press a key`. If the MyDOS/80 disk is still in the drive when you press the key, the command runs on that disk without a word: `DEL ONE.TXT` deletes `ONE.TXT` there, if it has one.
 
-**What to do.** Look at the drive before you press the key; BREAK stops. *Tested: with the right disk in, the command worked on the right disk.* Write-protect the system disk: *tested in RC6 and RC7 with another command that writes: refused.*
+**`MKFS :0` can erase the MyDOS/80 disk.** Normally it refuses: `This is the MyDOS system disk: not erased`. *Shown, RC7, Model III:* when the first five reads after the key failed ("sector not found" or CRC error) and the later ones were good, it said that it found no filesystem or a damaged first block, and after `YES` it erased the system disk. With one to four or six to twelve failed reads it did not. RC6 was not tested.
+
+**What to do.** Look at the drive before you press the key, and again before you type `YES`; BREAK stops. *Tested: with the right disk in, the command worked on the right disk.* Write-protect the system disk: *tested in RC6 and RC7 with another command that writes: refused.*
 
 ## 6. `WRITES OFF` does not always last (RC6, RC7)
 
@@ -154,6 +181,57 @@ the exchanged disk; that was not run.
 - Write-protect the system disk. `WRITES OFF` does not help here.
 - Do not delete or replace `XDEV/MOD` on a system disk.
 - If you see that message: type nothing, switch the computer off (not just RESET), and start from a fresh copy of the system disk.
+
+## 8. Two copies of one disk can be taken for each other (RC6, RC7)
+
+**In short.** Seen only in host simulation. It needs two copies of one disk and a disk change at the wrong moment. Setting the clock helps in some cases and does not protect completely.
+
+**What happens.** MyDOS/80 recognizes a disk by an identity and by a mark that changes with every change to the disk. If you copy a whole disk, both copies have the same identity and the same mark. The mark also takes in the date and time at which MyDOS/80 makes the change, if the clock is set. If you then make *the same kind of change to the same names* on both, for example save a file
+`DATA.TXT` once on each, the marks can stay equal although the contents differ. They stay equal if the clock was not set, or showed the same time, at both changes. MyDOS/80 then cannot tell the two disks apart. If a program has a file open and you exchange one copy for the other, the program can go on writing with what it remembers of the first disk.
+
+**Demonstrated in host simulation.**
+
+*Shown, with a test program on the released RC7 disks (Model III and 4P), and on an RC6 system rebuilt from its source:* the program opened `DATA.TXT`, 200 bytes, to add to it, and waited for a key. The disk was exchanged for the other copy, where `DATA.TXT` had 5,000 bytes. The program wrote 300 bytes. Afterwards that file had 500 bytes; the rest was gone. **No error was given, and `FSCK` said `Result: clean`** (RC7's `FSCK`, Model III). A program
+that was only reading could, in some cases, go on with the other disk's text.
+
+**Circumstances needed.** All of these together:
+- two copies of one disk: a copied image file, or two copies of the same disk from the release;
+- the same changes, in the same order, to the same names on both since they were copied, but with different contents;
+- the clock not set, or set in one of the ways below that do not help;
+- the exchange made while a program has a file open or is running with one. In our tests of exchanges at the prompt nothing went wrong.
+
+Commands with a disk change while they run are described in section 4; for `DEL` and `COPY`, a set clock did not prevent the damage.
+
+**Which programs.**
+- *Shown:* `NCP -A` (add to a file), if the disk is exchanged while it runs: 5,000 bytes became 480, and it said `280 bytes copied`. `NCP` without `-A` did not lose a file silently in the same test.
+- *By reading the programs, not by a test:* no program in the RC7 package keeps a file open while it waits for a key. The `MED` editor closes its file after loading and after saving. So the case with the key needs a program of your own or from someone else.
+- *Shown:* `TYPE` stops after each screen with the file open. After an exchange at that pause it went on with the other disk's text. It only reads; nothing on the disks changes.
+
+**Not tested on real hardware.** None of the cases in this section was tried on a real computer, with a real drive or with a floppy emulator. One test without MyDOS/80's identity checks showed that writing can go on into the new disk during a quick exchange in one real floppy drive (section 4). We have no report of it happening. We do not know how often anyone has two such copies in use.
+
+**Practical precautions.**
+- **End the program before you change the disk**, and change disks only at the prompt. *Tested, RC7 on Model III: two such copies exchanged at the prompt; after each of four commands, `DEL`, `REN` and `COPY` did on the second disk exactly what they do when it was in the drive from the start.*
+- **Do not swap between two copies of one disk.** Restarting MyDOS/80, or switching the computer off, does not make two copies different: what MyDOS/80 compares is stored on the disks. (The RC7 file `KNOWN_LIMITATIONS.txt` warns against two copies among the disks you swap in one session.) To have two working disks, make each with `FORMAT` or `MKFS` and `COPY` the files, instead of copying the whole disk. *Tested, RC7 on Model III, with a disk that had its own identity: the exchange was refused, and nothing was written.* *By reading the program, not by a test: `FORMAT` and `MKFS` make a new identity from the computer's timing as they read the disk. We have no test showing that two disks made separately always get different identities, so this is not guaranteed.*
+- **If you must copy a whole disk, mark each copy straight away**, before any other change: make a directory with a different name on each, for example `MKDIR /FD1/COPYA` on one and `MKDIR /FD1/COPYB` on the other. *Tested, RC7 on Model III, clock not set: every exchange was refused and nothing was written. Use a different name on each copy; the same name on both does not help. It also helps copies you have already changed, from then on. A new copy of a marked disk needs its own mark. Marks do not make it safe to change a disk while a command is running (section 4).*
+
+**Does setting the clock help? Only partly. It is not complete protection.** What counts is the clock at the moment MyDOS/80 *writes a change* to each copy, for example when it saves a file. The clock at the moment you *exchange* the disks does not matter.
+- Written at different times by the clock: the marks differ, and MyDOS/80 can tell the copies apart. It keeps the time in steps of 2 seconds. Copies that differ once stayed different after a later equal change without the clock (*tested*).
+- Written with the clock not set, or showing the same time: the marks stay equal. Setting the clock afterwards does not change that.
+
+Even when MyDOS/80 can tell two disks apart while a program waits, an exchange while a command is writing can do damage, and the weak check made then may accept about 1 in 256 unrelated disk identities (section 4).
+
+*Tested on the released RC7 disks, with a program that has a file open:*
+
+| The clock when the two copies were changed | Result of the exchange |
+|---|---|
+| `DATE` and `TIME` set, changes at really different times (Model III and 4P) | refused; nothing written |
+| Set for the change to one copy, not for the other | refused; nothing written |
+| Not set (Model III and 4P) | file damaged, no message |
+| Only `DATE` typed, the same date | file damaged, no message |
+| The same date and time typed again after each start, and the change made equally soon after (within the same 2 seconds; Model III and 4P) | file damaged, no message |
+| Set only afterwards, when the copies had already been changed | file damaged, no message |
+
+MyDOS/80 does not know the time after the computer has been switched off: type `DATE` and `TIME` again each time, with the real time. After a RESET the clock can be kept (it says so at the start) and is then a little slow. **Treat the clock as an addition to the steps above, not as a replacement.**
 
 ---
 
