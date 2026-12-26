@@ -2,6 +2,8 @@
 
 **Data-integrity advisory, December 23, 2026.** 0.10 RC7 is the only release still offered for download. RC3 to RC6 are no longer offered, but everything said about them applies if you have them or disks they wrote.
 
+**Revision 4, December 26, 2026.** Changes to revision 3: new section 9 (a rare fault in RC5 to RC7 that can run the wrong code during a write command), with a row for it in the release table and a sentence in "Which disks".
+
 **Revision 3, December 26, 2026.** Changes to revision 2: `MKFS` can erase a disk put in while it asks `Type YES to erase` (section 4, with notes in step 7, sections 5 and 8 and "Which disks").
 
 **Revision 2, December 26, 2026.** Changes to the text of December 23: new section 8 (two copies of one disk taken for each other); section 4 has new results for `DEL`, `COPY`, `MKDIR` and moving a file with such copies, for the native 4P disk, for LDOS 5 and TRSDOS 1.3 disks, for the disk you copy from, for `SETUP ADD`, for two disks that are not copies of each other, and from a test on a real computer; section 5 has a new result for `MKFS :0`; in "What to do now", step 7 is extended and step 8 is new; the release table has a row for section 8 and a new entry for section 4 on the native 4P disk; "Which disks" names section 8 and the other formats; the statements about real hardware in the introduction, the evidence table and sections 4 and 8 are updated. Nothing else has changed.
@@ -24,7 +26,7 @@ Two things must be kept apart:
 
 **What this text does not promise.** The steps below lower the risk of losing files. They do not bring lost files back. Files that are already missing, cut short or replaced may be gone for good; we know of no general way to recover them. If that has happened, write-protect the disk and stop using it for anything new.
 
-**Which disks.** Sections 1 to 5 and 8 concern disks in MyDOS/80's own format (MNFS). Section 4 also concerns disks in other formats that MyDOS/80 writes (shown for LDOS 5 and TRSDOS 1.3), and any disk put in the drive while `MKFS` runs. Section 7 can affect any disk in drive :0.
+**Which disks.** Sections 1 to 5 and 8 concern disks in MyDOS/80's own format (MNFS). Section 4 also concerns disks in other formats that MyDOS/80 writes (shown for LDOS 5 and TRSDOS 1.3), and any disk put in the drive while `MKFS` runs. Section 7 can affect any disk in drive :0. Section 9 concerns the code that writes, for any disk format.
 
 ## What to do now
 
@@ -54,6 +56,7 @@ Two things must be kept apart:
 | 6. Writing comes back on after `WRITES OFF` | no | no | no | yes | yes | yes |
 | 8. Two copies of one disk taken for each other | not tested | not tested | not tested | yes | yes | yes (RC7; RC6 not tested) |
 | 7. Start-up fault | not seen in the source; not run | same | same | same | yes; a disk write only with specially prepared memory | start-up goes on; no write found |
+| 9. A write command runs the wrong code (rare) | no | no | yes | yes | yes | yes (RC7; RC6 not run) |
 
 The Model III columns were tested with the one-sided system disk (RC3: its only system disk). The two-sided disks and the DOS Modules disks carry the same programs but were not run.
 
@@ -234,6 +237,26 @@ Even when MyDOS/80 can tell two disks apart while a program waits, an exchange w
 | Set only afterwards, when the copies had already been changed | file damaged, no message |
 
 MyDOS/80 does not know the time after the computer has been switched off: type `DATE` and `TIME` again each time, with the real time. After a RESET the clock can be kept (it says so at the start) and is then a little slow. **Treat the clock as an addition to the steps above, not as a replacement.**
+
+## 9. Rarely, a write command can run the wrong code (RC5, RC6, RC7)
+
+**What happens.** To write faster, MyDOS/80 keeps its disk-writing code in memory between commands and checks it with a short checksum before using it again. Commands such as `DIR`, `TYPE` and `HELP` use the same memory. In a rare case what they leave there has the same checksum, and the next command that writes runs it instead, with writing to the disk on.
+
+**When.** A command that writes, then something else that uses the same memory, such as `DIR`, `TYPE` or `HELP`, then another command that writes, with no program run in between. From the program code, the idle screen saver uses that memory too, so a long pause between two write commands may be enough; this was not shown.
+
+The chance that other contents of that memory happen to have the same checksum is estimated at 1 in 65,536; this is a calculation, not a measurement. It is not a fresh chance each time you type the same commands: what is in that memory decides it (names and text from the disk, and what earlier commands left there), so a sequence that fails can fail again while that stays the same.
+
+*Shown, in simulation,* with `DEL`, `DIR`, `DEL` and file names chosen to cause the fault (and, on RC7, `TYPE` of a chosen one-line file):
+
+| Disk tried | What happened |
+|---|---|
+| RC5, Model III, one-sided | no restart and no message: the prompt returned, and the file was still there |
+| RC6 and RC7, Model III, one-sided | the computer restarted |
+| RC7, native 4P | stray characters on the screen, then the prompt; the file was not deleted |
+
+In none of these runs did the wrong code change a disk sector. That does not show that it can never damage a disk. The code is also on the other system disks of RC5, RC6 and RC7, which were not run. RC3 and RC4 do not have it. Not tried on a real computer.
+
+**What to do.** From the program code, running a program that ends normally and returns you to the prompt, between two commands that write, makes MyDOS/80 load its writing code afresh. This was not tested with the released disks, does not cover a program that fails to load, and is not a guarantee; we know of no other way. Keep a backup. Suspect this fault if, during a command that writes, the computer restarts or shows stray characters, or if the command returns without having done its work (check with `DIR`). Then **write-protect the affected disk first**. Then check it: a MyDOS/80 (MNFS) disk with `FSCK` (without `-R`), a disk in another format with that format's own disk-checking utility. Compare the files that matter with your backup before you remove the protection or write to it again.
 
 ---
 
