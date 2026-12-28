@@ -2,6 +2,8 @@
 
 **Data-integrity advisory, December 23, 2026.** 0.10 RC7 is the only release still offered for download. RC3 to RC6 are no longer offered, but everything said about them applies if you have them or disks they wrote.
 
+**Revision 5, December 28, 2026.** Changes to revision 4: section 2 has a new part on the line `Run FSCK -R again`, which can lose files if the disk was changed during a repair; new section 10 (on a Model 4P with `ROM AUTO ON`, the first program after a start can fail), with a row for it in the release table and step 9 in "What to do now"; step 5 names that line, and the statements about real hardware and "Which disks" take the new section in.
+
 **Revision 4, December 26, 2026.** Changes to revision 3: new section 9 (a rare fault in RC5 to RC7 that can run the wrong code during a write command), with a row for it in the release table and a sentence in "Which disks".
 
 **Revision 3, December 26, 2026.** Changes to revision 2: `MKFS` can erase a disk put in while it asks `Type YES to erase` (section 4, with notes in step 7, sections 5 and 8 and "Which disks").
@@ -15,6 +17,7 @@ Two things must be kept apart:
 
 - **On a real computer, with a test program:** writing went on into a disk exchanged quickly by hand, with no error (section 4). The program used MyDOS/80's disk code without its disk identity checks, so this shows damage to a real disk at that level.
 - **In simulation only:** every failure of an RC3 to RC7 command described here. **None has been reproduced on a real computer**, and we do not know how likely any of them is there. RC1 and RC2 were not tested.
+- **Section 10 is different:** that fault was seen on a real Model 4P, with a later, unreleased build. RC6 and RC7 themselves were not tried on a real computer for it.
 
 ## What the evidence is
 
@@ -22,11 +25,11 @@ Two things must be kept apart:
 |---|---|---|
 | Host simulation | A program on a PC executes the Z80 code and models the machine and its floppy controller. The released disks were used. | Everything in this advisory marked *tested* or *shown*, unless it says otherwise. |
 | Emulator | An independent TRS-80 emulator. | One result: the disk write in section 7, with prepared memory and one instruction changed. |
-| Physical hardware | A real TRS-80. | **Damage confirmed at diagnostic level only:** a test program without the disk identity checks wrote into a floppy disk exchanged quickly by hand, on one Model 4P (section 4). **No failure of an RC3 to RC7 command** described here has been reproduced on a real computer, and the precautions were not tried on one for these faults. Two other observations on one Model 4P: a write-protect tab made the drive refuse a write (one test), and an earlier build's clock survived a RESET (section 6). |
+| Physical hardware | A real TRS-80. | **Damage confirmed at diagnostic level only:** a test program without the disk identity checks wrote into a floppy disk exchanged quickly by hand, on one Model 4P (section 4). **No failure of an RC3 to RC7 command** described here has been reproduced on a real computer, and the precautions were not tried on one for these faults. Two other observations on one Model 4P: a write-protect tab made the drive refuse a write (one test), and an earlier build's clock survived a RESET (section 6). The start fault of section 10 was seen with a later, unreleased build. |
 
 **What this text does not promise.** The steps below lower the risk of losing files. They do not bring lost files back. Files that are already missing, cut short or replaced may be gone for good; we know of no general way to recover them. If that has happened, write-protect the disk and stop using it for anything new.
 
-**Which disks.** Sections 1 to 5 and 8 concern disks in MyDOS/80's own format (MNFS). Section 4 also concerns disks in other formats that MyDOS/80 writes (shown for LDOS 5 and TRSDOS 1.3), and any disk put in the drive while `MKFS` runs. Section 7 can affect any disk in drive :0. Section 9 concerns the code that writes, for any disk format.
+**Which disks.** Sections 1 to 5 and 8 concern disks in MyDOS/80's own format (MNFS). Section 4 also concerns disks in other formats that MyDOS/80 writes (shown for LDOS 5 and TRSDOS 1.3), and any disk put in the drive while `MKFS` runs. Section 7 can affect any disk in drive :0. Section 9 concerns the code that writes, for any disk format. Section 10 concerns only a Model 4P started from its own system disk.
 
 ## What to do now
 
@@ -34,10 +37,11 @@ Two things must be kept apart:
 2. **Write-protect every disk that need not change**, above all the MyDOS/80 system disk. The `WRITES OFF` setting is not a substitute (sections 6 and 7).
 3. **If writing to a disk was interrupted or ended with a drive error, copy the files you can still read to another disk** before you write to it again (section 1).
 4. **Check a copy before you delete the original** ("How to check a copy", below). `COPY` ending without a message, `FSCK` saying `Result: clean` and the right size in `DIR` do not prove that the contents are right.
-5. **Do not run `FSCK -R`.** `FSCK` without `-R` is safe: it does not write (section 2).
+5. **Do not run `FSCK -R`**, also not when the screen says `FSCK -R repairs it` or `Run FSCK -R again` (section 2). `FSCK` without `-R` is safe: it does not write.
 6. **Use plain names**: at most 8 letters and digits, starting with a letter, and an extension of at most 3 letters or digits, for example `CHAP01.TXT`. This protects you only where *every* name already in that directory is plain too, and where you type the directories in the path exactly as `DIR` lists them (section 3).
 7. **Change disks only when MyDOS/80 shows its command prompt (ending in `$`), or when it asks you to put a disk in** (section 4). This includes the disk you copy from. Never change one while a command or program is running, even if it is only waiting for a key or an answer: end it first (section 8). **`Type YES to erase` is such a question. Do not change the disk there: press BREAK, change the disk at the `$` prompt, and type `MKFS` again.**
 8. **Do not swap between two copies of one disk** (section 8). Every copy of a disk image counts, also two copies of a disk from the release. Restarting MyDOS/80 does not make two copies different. Setting the clock helps in some cases, but does not replace this step.
+9. **Model 4P's own disk with `ROM AUTO ON`: type `DIR` before you run any program**, after every start and every RESET (section 10).
 
 **How to check a copy.** RC3 to RC7 have no command that compares two files.
 - Text: `TYPE` the original and then the copy, each to its end (ENTER shows the next screen), and compare the two texts. Looking at the copy alone is not a comparison. *Tested, RC3 to RC7: with one block of the copy wrong, `COPY` had said nothing and `FSCK` said `Result: clean`, but `TYPE` showed it. An unreadable block ended `TYPE` with `Disk read error (CRC)`.*
@@ -57,6 +61,7 @@ Two things must be kept apart:
 | 8. Two copies of one disk taken for each other | not tested | not tested | not tested | yes | yes | yes (RC7; RC6 not tested) |
 | 7. Start-up fault | not seen in the source; not run | same | same | same | yes; a disk write only with specially prepared memory | start-up goes on; no write found |
 | 9. A write command runs the wrong code (rare) | no | no | yes | yes | yes | yes (RC7; RC6 not run) |
+| 10. First program after a start fails (`ROM AUTO ON`) | no | no | no | no | no | yes (RC7); RC6 only if the ROM image was not switched in |
 
 The Model III columns were tested with the one-sided system disk (RC3: its only system disk). The two-sided disks and the DOS Modules disks carry the same programs but were not run.
 
@@ -81,8 +86,15 @@ A reset was not tested; treat it like a power failure.
 **What happens.** If the drive fails to read for a moment while `FSCK -R` runs, the repair takes the unread part for damaged and "repairs" a good disk. Files and directories get short names or move to the top level, files are cut short, some can no longer be
 found. On a disk in the state of section 1 whose first block is lost, it removes the newest files even if every other read is good. **It can end with `Result: clean` all the same.**
 
+**If a repair stops, do not follow its advice to run it again.** When `FSCK -R` cannot go on, it says `The repair stopped:` and then `Run FSCK -R again (an interrupted repair leaves only what it can finish)`. That is wrong if another disk is in the drive by then. One block meant for the first disk may already be on the other one, and a second `FSCK -R` can take that block for the other disk's own and remove files there. The screen may say `The volume cannot be read again (another disk?)`, but it can also show only an error number.
+
+*Shown, RC7, Model III one-sided disk, in simulation:* a damaged MyDOS/80 (MNFS) disk was exchanged for another one just before one of the repair's writes, and the other disk stayed in. We tried 18 such moments with two other disks, 36 cases. The repair stopped with that advice each time, with one block written to the other disk. Following the advice lost files there in 4 of the 36 cases: 4 of 21 files and directories (twice), 11 of 37 and 20 of 37. In two of the four, the case with 20 included, it ended with `Result: clean`. `FSCK` without `-R` wrote nothing in any case, but it advised `FSCK -R` for the wrong disk every time. In the case with 20 lost it also showed the *first* disk's volume name for the other disk, so **the name on the screen does not tell you which disk is in the drive: look at the disk itself.**
+
+In the simulation the exchange took no time and fell exactly before a write. We do not know how likely that is on a real computer. It has not been tried on one, nor with the other system disks of RC7. The message is in the source of RC3 to RC6 too; those were not run for this.
+
 **What to do.**
 - Do not run `FSCK -R`. Use `FSCK` without `-R` to look at a disk. *Tested, RC3 to RC7: with the same failed reads, plain `FSCK` wrote nothing.*
+- If a repair has stopped, or a disk was changed while `FSCK -R` ran: do not run it again. Take the disk out and write-protect **both** disks, the one you were repairing and the one that was put in. Copy the files you can still read from each to another disk, and compare them with your second copy. *These steps follow from how the fault works; they were not tested for it.*
 - `No MNFS filesystem here (no valid superblock)` can simply mean the drive was not ready (RC4 to RC7; RC3 lists damage instead). Close the door and run `FSCK` again. **Do not format the disk because of this message.**
 - If you have used `FSCK -R`, compare names, places, sizes and contents with your second copy. What `FSCK -R` has cut off or removed may not be recoverable.
 
@@ -257,6 +269,30 @@ The chance that other contents of that memory happen to have the same checksum i
 In none of these runs did the wrong code change a disk sector. That does not show that it can never damage a disk. The code is also on the other system disks of RC5, RC6 and RC7, which were not run. RC3 and RC4 do not have it. Not tried on a real computer.
 
 **What to do.** From the program code, running a program that ends normally and returns you to the prompt, between two commands that write, makes MyDOS/80 load its writing code afresh. This was not tested with the released disks, does not cover a program that fails to load, and is not a guarantee; we know of no other way. Keep a backup. Suspect this fault if, during a command that writes, the computer restarts or shows stray characters, or if the command returns without having done its work (check with `DIR`). Then **write-protect the affected disk first**. Then check it: a MyDOS/80 (MNFS) disk with `FSCK` (without `-R`), a disk in another format with that format's own disk-checking utility. Compare the files that matter with your backup before you remove the protection or write to it again.
+
+## 10. Model 4P: the first program after a start can fail (RC6, RC7)
+
+**In short.** We have not found that this loses files. It can stop the computer, and it can happen again after every RESET.
+
+**Who is affected.** Only a Model 4P started from its own system disk (`MyDOS80-System-4P-Native.dmk`), with a Model III ROM image file that you copied there yourself **and** `ROM AUTO ON`. As shipped, `ROM AUTO` is OFF. The Model III system disks are not affected. RC5 and earlier are not affected (by reading the source).
+
+**What happens.** The start-up load of the ROM image overwrites a part of MyDOS/80 that stays marked as present. If the first thing you do is run a program, by its name or with `RUN`, the computer runs bytes of the ROM image instead.
+
+*Shown, the published RC7 4P disk with TRSDOS 6.2.1's ROM image, in simulation:* `HELLO` typed first did not run, and the computer did not come back to the prompt. The same happened when BREAK was pressed during the load, and with an image MyDOS/80 does not recognize. With LS-DOS 6.3.1's image there was an error message and no program.
+
+*Shown, the published RC6 4P disk, in simulation:* affected only if the image was not switched in: you pressed BREAK during the load, or the image was not recognized or not supported. The computer then ran away, or the program did not start.
+
+*Seen on a real Model 4P, with a later, unreleased build:* a program typed first gave `Error 8F`, and in one case the keyboard then stayed dead until RESET. After `DIR` the same program ran. In simulation, RC7 behaves worse than that build did.
+
+**Disks.** None of the simulation runs wrote to a disk. Writing is off at every start, and the command that turns it on also avoids the fault. In RC7 the computer can go on running bytes that are not a program, so we cannot say what they do with every ROM image. If it happens, press RESET.
+
+**What to do.**
+- After every start and every RESET, type `DIR` before you run any program. At `-- More --`, press BREAK. *Tested, published RC7 4P disk, in simulation:* after `DIR` (BREAK or ENTER at `More`), and also after `TYPE`, `CLS`, `HELP` or `DATE`, a program ran, and ran again. An empty line is not enough (in simulation, on the later build).
+- Or turn `ROM AUTO OFF`, and type `ROM LOAD` when you need the ROM. The setting is saved on the system disk, so the disk must be writable and `WRITES ON` for that change. *Tested, published RC7 4P disk, in simulation:* with `ROM AUTO OFF` a program typed first ran, and so did one after a typed `ROM LOAD`.
+
+*On a real computer:* with that later build, `DIR` first let the program run. Neither step above has been tried on a real computer with RC7.
+
+A correction is prepared for the next release.
 
 ---
 
