@@ -1,6 +1,8 @@
 # MyDOS/80 0.10 evaluation releases RC3 to RC7: known ways to lose files, and how to avoid them
 
-**Data-integrity advisory, December 23, 2026.** 0.10 RC7 is the only release still offered for download. RC3 to RC6 are no longer offered, but everything said about them applies if you have them or disks they wrote.
+**Data-integrity advisory, December 23, 2026.** 0.10 RC8 is the current release. RC3 to RC7 are no longer offered, but everything said about them applies if you have them or disks they wrote.
+
+**Revision 6, December 31, 2026.** 0.10 RC8 is published. New part "What 0.10 RC8 corrects"; section 4 and the statements about real computers take in a later test of a changed Gotek image during writing; the statements about which release is current and section 10's last line are updated. Nothing else has changed.
 
 **Revision 5, December 28, 2026.** Changes to revision 4: section 2 has a new part on the line `Run FSCK -R again`, which can lose files if the disk was changed during a repair; new section 10 (on a Model 4P with `ROM AUTO ON`, the first program after a start can fail), with a row for it in the release table and step 9 in "What to do now"; step 5 names that line, and the statements about real hardware and "Which disks" take the new section in.
 
@@ -10,12 +12,12 @@
 
 **Revision 2, December 26, 2026.** Changes to the text of December 23: new section 8 (two copies of one disk taken for each other); section 4 has new results for `DEL`, `COPY`, `MKDIR` and moving a file with such copies, for the native 4P disk, for LDOS 5 and TRSDOS 1.3 disks, for the disk you copy from, for `SETUP ADD`, for two disks that are not copies of each other, and from a test on a real computer; section 5 has a new result for `MKFS :0`; in "What to do now", step 7 is extended and step 8 is new; the release table has a row for section 8 and a new entry for section 4 on the native 4P disk; "Which disks" names section 8 and the other formats; the statements about real hardware in the introduction, the evidence table and sections 4 and 8 are updated. Nothing else has changed.
 
-**For:** everyone testing MyDOS/80 0.10. RC3 to RC7 are **evaluation releases**: they are for testing, and not meant for the only copy of anything. RC7 is the current one. Corrections are being prepared for the next.
+**For:** everyone testing MyDOS/80 0.10. RC3 to RC7 are **evaluation releases**: they are for testing, and not meant for the only copy of anything. RC8 is the current one. It is also an evaluation release, not for the only copy of anything, and parts of this advisory still apply to it.
 
 **How we know.** We found these faults by review, and confirmed each one by running the released system disks in a simulated TRS-80, unless a section says otherwise.
 Two things must be kept apart:
 
-- **On a real computer, with a test program:** writing went on into a disk exchanged quickly by hand, with no error (section 4). The program used MyDOS/80's disk code without its disk identity checks, so this shows damage to a real disk at that level.
+- **On a real computer, with a test program:** writing went on into a disk exchanged quickly by hand, and into another Gotek image selected during writing, with no error (section 4). The program used MyDOS/80's disk code without its disk identity checks, so this shows damage to a real disk at that level.
 - **In simulation only:** every failure of an RC3 to RC7 command described here. **None has been reproduced on a real computer**, and we do not know how likely any of them is there. RC1 and RC2 were not tested.
 - **Section 10 is different:** that fault was seen on a real Model 4P, with a later, unreleased build. RC6 and RC7 themselves were not tried on a real computer for it.
 
@@ -25,11 +27,37 @@ Two things must be kept apart:
 |---|---|---|
 | Host simulation | A program on a PC executes the Z80 code and models the machine and its floppy controller. The released disks were used. | Everything in this advisory marked *tested* or *shown*, unless it says otherwise. |
 | Emulator | An independent TRS-80 emulator. | One result: the disk write in section 7, with prepared memory and one instruction changed. |
-| Physical hardware | A real TRS-80. | **Damage confirmed at diagnostic level only:** a test program without the disk identity checks wrote into a floppy disk exchanged quickly by hand, on one Model 4P (section 4). **No failure of an RC3 to RC7 command** described here has been reproduced on a real computer, and the precautions were not tried on one for these faults. Two other observations on one Model 4P: a write-protect tab made the drive refuse a write (one test), and an earlier build's clock survived a RESET (section 6). The start fault of section 10 was seen with a later, unreleased build. |
+| Physical hardware | A real TRS-80. | **Damage confirmed at diagnostic level only:** a test program without the disk identity checks wrote into a floppy disk exchanged quickly by hand, and into a Gotek image selected during writing, on one Model 4P (section 4). **No failure of an RC3 to RC7 command** described here has been reproduced on a real computer, and the precautions were not tried on one for these faults. Two other observations on one Model 4P: a write-protect tab made the drive refuse a write (one test), and an earlier build's clock survived a RESET (section 6). The start fault of section 10 was seen with a later, unreleased build. |
 
 **What this text does not promise.** The steps below lower the risk of losing files. They do not bring lost files back. Files that are already missing, cut short or replaced may be gone for good; we know of no general way to recover them. If that has happened, write-protect the disk and stop using it for anything new.
 
 **Which disks.** Sections 1 to 5 and 8 concern disks in MyDOS/80's own format (MNFS). Section 4 also concerns disks in other formats that MyDOS/80 writes (shown for LDOS 5 and TRSDOS 1.3), and any disk put in the drive while `MKFS` runs. Section 7 can affect any disk in drive :0. Section 9 concerns the code that writes, for any disk format. Section 10 concerns only a Model 4P started from its own system disk.
+
+## What 0.10 RC8 corrects
+
+Take RC8's whole system disk and Modules disks; never copy MyDOS/80's own files between RC7 and RC8 disks. Data disks made with RC7 can be used as they are. RC8 does not bring back what an earlier release lost. A disk whose top directory `FSCK -R` of RC7 or older rebuilt is less protected: copy its files to a new disk.
+
+The corrections were shown in simulation on a PC, and some were also tried in the trs80gp emulator with this release's disk images; an emulator is not a real computer. On a real Model 4P, with copies of this release's Model 4P system disk holding a serial test program: a name meant the file of exactly that name, and two files got different short names; `MKFS` refused a disk whose contents had been changed under it to stand for another disk; with a program's file open, a disk's contents replaced by a changed copy had the next write refused (that one on a copy of the disk which also had the program file-writing modules installed in place of WILD and FREE; in both, the PC driving the test wrote the change: no floppy was exchanged). Writing stayed off after `WRITES OFF`, RESET and a reload. With the drive door opened and the same floppy left in, `FSCK` and `FSCK -R` reported failed reads and changed nothing, and a `COPY` said "Drive timed out" and, once it had written, "NOT VERIFIED".
+
+| Section | In RC8 |
+|---|---|
+| 1. Newer files lost after an interrupted write | corrected in part: a disk whose first block is old but still valid is still accepted, and writing to it can then lose the newer files (rare) |
+| 2. `FSCK -R` damages files | several causes are corrected; others remain. Copy your files off before any repair |
+| 3. A command uses a different file than you typed | corrected: a name means the file of exactly that name. `TYPE` and `RUN` still find a file by its hidden short name typed with a slash |
+| 3. Two files get the same hidden short name | corrected |
+| 4. Disk changed during a write | reduced, not corrected: blocks can still reach the other disk, and with disks that look alike, or with `MKFS`, `SETUP` or `FORMAT`, a whole operation can run on it |
+| 5. One drive: the command runs on the system disk | corrected at the `Put your disk back` prompt, and `MKFS :0` no longer erases the MyDOS disk after failed reads. With the MyDOS disk in, `COPY` and `DEL` with `*` or `?` work on the MyDOS disk, and `COPY` replaces files of the same names without asking |
+| 6. Writing comes back on after `WRITES OFF` | corrected |
+| 7. Start-up fault | corrected |
+| 8. Two copies of one disk taken for each other | corrected in part: they are told apart more often, not always |
+| 9. A write command runs the wrong code | corrected for the writing code; some other parts kept in memory are still checked by a short value only |
+| 10. First program after a start fails | corrected |
+
+**One check is weaker in RC8 than in RC7:** plain `FORMAT` no longer checks the disk before every track. It checks at a few points and does not see every change: a disk or Gotek image put in while it works can be formatted over, also when `FORMAT` says "Formatted". Do not change it until `FORMAT` has finished.
+
+**Changing disks with RC8.** Change a disk or a Gotek image only at the command prompt, or when MyDOS/80 itself asks you to (its one-drive prompts, such as "Put your disk back in :0"): then change only the disk it asks for. Never change one unasked while a command runs. The volume name MyDOS/80 shows does not prove which disk is in: go by the disk's label or the image file you selected, and then by the files you know are on it; if you cannot tell, write nothing to it. After a write that ended with a drive or disk error, do not just type the command again: make sure of the disk, run `FSCK` without `-R`, and look at the files first. A floppy exchanged while a command was reading or writing was not tried with any RC8 command on real hardware, and neither was a Gotek image changed while one of MyDOS/80's commands wrote; what the test program did with a Gotek is in section 4.
+
+Steps 1 to 5, 7 and 8 of "What to do now" still apply to RC8. Step 5 for RC8: do not run `FSCK -R` until you have copied off every file you can read, also when the screen says `FSCK -R repairs it`; make sure which disk is in by its label or image file and its files, not by the volume name shown. Step 6 is needed for a disk you also use with RC7 or earlier. Step 9 is not needed with RC8.
 
 ## What to do now
 
@@ -133,7 +161,9 @@ Nothing is lost when this happens, and nothing is shown. In some directories, ho
 
 **When.** A disk changed, or another image selected on a floppy emulator, before the prompt is back. In the simulation the exchange took no time.
 
-*Observed on a real Model 4P, with a test program, not with MyDOS/80's commands:* the program used MyDOS/80's code for reading and writing the disk, but without the checks of the disk's identity. One floppy drive was tested; it ejects the disk about an inch when its door opens, and the disk was exchanged by hand. In all three quick exchanges (about 3 seconds) the program went on writing into the other disk and no error was reported. In one of the three each block was also read back, and that did not show it: a read-back reads what was just written to the new disk. In one slower exchange a read ended with a time-out. The program then went on, and 186 blocks were written to the other disk. A time-out is not detection of a changed disk: it says nothing about which disk is in the drive afterwards. This was not a demonstration with RC7's commands: what they do during a change on a real computer has not been tested. Writing during a change of image on a floppy emulator (a Gotek, for example), other drives and the Model III were not tested.
+*Observed on a real Model 4P, with a test program, not with MyDOS/80's commands:* the program used MyDOS/80's code for reading and writing the disk, but without the checks of the disk's identity. One floppy drive was tested; it ejects the disk about an inch when its door opens, and the disk was exchanged by hand. In all three quick exchanges (about 3 seconds) the program went on writing into the other disk and no error was reported. In one of the three each block was also read back, and that did not show it: a read-back reads what was just written to the new disk. In one slower exchange a read ended with a time-out. The program then went on, and 186 blocks were written to the other disk. A time-out is not detection of a changed disk: it says nothing about which disk is in the drive afterwards. This was not a demonstration with RC7's commands: what they do during a change on a real computer has not been tested. Other drives and the Model III were not tested.
+
+*Observed later (December 30, 2026) on the same Model 4P, with the same kind of test program:* it wrote 240 blocks while the Gotek was turned back and forth between two images. 74 blocks went to the other image, with no error. In a second run, which also read each block back, 72 did. **Verifying what was written does not protect.** Other floppy emulators were not tested, and neither was an RC3 to RC8 command during a change of image on a real computer.
 
 **If the two disks are copies of one disk** (section 8), RC7 notices less. *Shown, RC7, Model III and 4P disks:* with an exchange just before `DEL` starts to write, the file was deleted on the other disk without a message, and that disk's record of free space was then wrong: in one arrangement it listed space as free that a file was still using, so a later write could overwrite that file (that overwriting was not run). `FSCK` without `-R` showed the damage (`Clusters in use but marked free`).
 *Shown, RC7, Model III:* with an exchange while `COPY` was saving a new file, at some points `COPY` wrote its data into the middle of a file on the other disk without a message, and one block then belonged to two files.
@@ -292,7 +322,7 @@ In none of these runs did the wrong code change a disk sector. That does not sho
 
 *On a real computer:* with that later build, `DIR` first let the program run. Neither step above has been tried on a real computer with RC7.
 
-A correction is prepared for the next release.
+0.10 RC8 corrects this.
 
 ---
 
