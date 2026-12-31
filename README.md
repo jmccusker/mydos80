@@ -1,9 +1,10 @@
 # MyDOS/80
 
 MyDOS/80 is a new, experimental disk operating system for the TRS-80
-Model III and for the Model 4 running in its Model III mode, designed
-and developed by Jim McCusker. This repository is its
-public home: evaluation releases, documentation, and the place to report
+Model III and for the Model 4 running in its Model III mode, and, with a
+system disk of its own that needs no ROM image, for the Model 4P
+natively. It is designed and developed by Jim McCusker. This repository is
+its public home: evaluation releases, documentation, and the place to report
 what you find.
 
 > **The MyDOS/80 source code is not published here** and is not licensed
@@ -20,7 +21,11 @@ set up mirrors, or distribute it commercially without my prior written
 permission: please link to this repository's Releases page instead.
 
 > [!CAUTION]
-> **If you use any 0.10 evaluation release, RC3 to RC7, including the current RC7:** read the [data-integrity advisory of 2026-12-23](advisories/DATA_INTEGRITY_ADVISORY_2026-12-23.md) before you write to a disk that holds files you care about. All advisories: [advisories](advisories/README.md).
+> **If you have 0.10 RC3 to RC7:** they have known ways to lose files. Read the
+> [data-integrity advisory](https://github.com/jmccusker/mydos80/blob/main/advisories/DATA_INTEGRITY_ADVISORY_2026-12-23.md)
+> and use 0.10 RC8, which corrects some of them completely and others only in
+> part; parts of the advisory still apply to it. All advisories:
+> [advisories](advisories/README.md).
 
 > [!CAUTION]
 > **If you have 0.10 RC5** (no longer distributed): read its [safety
@@ -28,21 +33,21 @@ permission: please link to this repository's Releases page instead.
 > files you care about. Do not run FSCK -R on such a disk or on a disk
 > another system uses, do not use COPY
 > to take a fragmented native file to another drive, and do not rely on
-> NCP's "Target unchanged". 0.10 RC6 corrected these defects, and 0.10 RC7
-> keeps the corrections: please use the current release instead.
+> NCP's "Target unchanged". 0.10 RC6 corrected these defects, and later
+> releases keep the corrections: please use the current release instead.
 
 ## Status
 
-MyDOS/80 is in development. **The current evaluation release is 0.10 RC7**
+MyDOS/80 is in development. **The current evaluation release is 0.10 RC8**
 (see its release page). Commands, screens and the native disk format may
 still change.
 
 | | |
 |---|---|
-| Current release | 0.10 RC7, the only evaluation release available; 0.10 RC6 (2026-12-13), 0.10 RC5 (2026-12-03, see the caution above) and 0.10 RC4 (2026-11-23) are superseded and no longer distributed; 0.10 RC3 was withdrawn on 2026-11-22 |
-| Tested in | 71 scripted sessions in a patched build of trs80gp 2.5.8 (by George Phillips and Peter Phillips) on Linux, 17 of them also in the public trs80gp 2.5.8; five more, through the Windows launcher, in the public Windows build on Windows 11 |
-| Real hardware | On one real Model 4P (a Gotek as drive 0, a one-sided floppy drive as drive 1) the Model 4P system disk of RC7 was started and used as it ships: commands and programs, the 80 x 24 command line, COPY, a full disk, files in many pieces (FSCK -R left them whole), and FORMAT. On the same machine, test disks of RC7's code showed the quicker commands, the Model III ROM image loaded without a restart, and FORMAT -G on one side. The Model III disks and the optional packages of the DOS Modules disks were not tried on real hardware. |
-| Not tested | two-sided physical floppies; 80-track drives; drives 2 and 3 of a real machine; a Model III or a Model 4 GA with this release; a physical hard disk; recovery after a power loss; anything on the DOS Modules disks on real hardware |
+| Current release | 0.10 RC8, the only evaluation release available; 0.10 RC7 (2026-12-15), 0.10 RC6 (2026-12-13), 0.10 RC5 (2026-12-03, see the caution above) and 0.10 RC4 (2026-11-23) are superseded and no longer distributed; 0.10 RC3 was withdrawn on 2026-11-22 |
+| Tested in | trs80gp (by George Phillips and Peter Phillips): 98 of 99 scripted sessions passed in 2.5.9 (two of them only on a second attempt), one failed (Reset on a Model III, recorded as failed and accepted as a known exception); 18 of 18 in the public 2.5.8; 5 of 5 with the Windows launcher |
+| Real hardware | one Model 4P with a Gotek and a one-sided floppy drive, with this release's Model 4P system disk (see "Real hardware" below) |
+| Not tested | two-sided physical floppies; 80-track drives; drives 2 and 3 of a real machine; the Model III system disks; a Model III or a Model 4 with this release; a physical hard disk; recovery after a power loss; anything on the DOS Modules disks on real hardware; a floppy exchanged while a command reads or writes; one-drive swaps with real floppies; a Gotek image changed while one of MyDOS/80's commands writes |
 | Machines | Model III; Model 4 and 4P in Model III mode (there the 4P needs its Model III ROM image loaded first; no ROM is included). A separate Model 4P system disk starts MyDOS/80 on the 4P by itself, without that ROM image. |
 
 ## What it does
@@ -64,15 +69,15 @@ still change.
   more) installed from a module disk with `SETUP`, with two drives or one,
   or with the full-screen `SETUP MENU` (two drives), which also installs
   what each package needs.
-- **A shell** with HELP, DIR, CD, TYPE, COPY, MKDIR, REN, DEL, ASSIGN,
-  command history and name completion; up to eight drives.
+- **A shell** with HELP, DIR, CD, TYPE, COPY, MKDIR, REN, DEL, ASSIGN, FREE,
+  `*` and `?` in DIR, COPY and DEL, command history and name completion; up to eight drives.
 - **Programs**: native MyDOS/80 programs and simple traditional /CMD
   programs.
 
 ## The evaluation release
 
 Each release is a ZIP file on this repository's **Releases** page.
-0.10 RC7 holds:
+0.10 RC8 holds:
 
 - twenty-one disk images (DMK): a two-sided system disk with every
   supported package installed, a two-sided one with the standard packages,
@@ -85,13 +90,13 @@ Each release is a ZIP file on this repository's **Releases** page.
   errors are reported, how a damaged system disk is recovered, and a disk of
   files stored in many pieces (7 and 66);
 - two books (searchable PDF): the *User's Manual* and *Under the Hood*
-  (the system architecture), documentation edition 1.13,
+  (the system architecture), documentation edition 1.15,
   written for this release;
 - a Quick Start, guided tests, release notes, known limitations, a
   feedback form, and a Windows launcher that starts trs80gp on fresh,
   checked copies of the disks.
 
-Its boot screen reads "MYDOS/80 EVALUATION RELEASE 0.10 RC7 - not for
+Its boot screen reads "MYDOS/80 EVALUATION RELEASE 0.10 RC8 - not for
 real work".
 
 No ROM images and no other publishers' DOS files are included.
@@ -100,9 +105,9 @@ No ROM images and no other publishers' DOS files are included.
 
 1. Download the release ZIP from **Releases** and check its SHA-256
    against the one on the release page.
-2. Get trs80gp 2.5.8, by George Phillips and Peter Phillips, from its
-   authors' site, http://48k.ca/trs80gp.html
-   (one download with the Windows, Linux and macOS builds).
+2. Get trs80gp, by George Phillips and Peter Phillips, from its authors'
+   site, http://48k.ca/trs80gp.html. Version 2.5.9 is recommended; on
+   Windows we tried 2.5.8 only.
 3. Unpack the release and read `QUICK_START.txt`: which disk goes in
    which drive, how to start it on Windows (the launcher) or on Linux
    and macOS, and the first commands. `GUIDED_TESTS.txt` then walks
@@ -116,6 +121,17 @@ to test on). The Guided Tour book of RC3 has not been redone.
 
 ## Please read: experimental software
 
+**Never turn or change a Gotek (or other drive-emulator) image, or exchange
+a disk, while a command or a program reads or writes, except when MyDOS/80
+itself asks you to** (its one-drive prompts). On a real Model 4P, a test
+program without MyDOS/80's disk checks wrote 240 blocks while the Gotek
+image was changed: 74 went to the other image with no error, and 72 did when
+each block was read back. Verification does not protect. FORMAT may not notice a disk or a Gotek
+image changed while it works, also when it says "Formatted". The volume name MyDOS/80 shows does
+not prove which disk is in: go by the disk's label or image file, and the
+files on it. After a write that fails, check the disk before you repeat
+anything (`KNOWN_LIMITATIONS.txt`).
+
 > **Never perform write, delete, format or other destructive experiments
 > using irreplaceable DMK, HFE, VHD or physical media.** Use disposable
 > copies. Writing is experimental in this release, and every disk image in
@@ -128,7 +144,7 @@ so always start it on copies (the Windows launcher makes them for you).
 > RC4's eight scripted Windows sessions the public trs80gp 2.5.8 closed
 > with a Windows error at the very end, after everything had been saved;
 > it did not recur in three repetitions or in the five Windows
-> sessions each of RC5 and RC6, and the disks were identical in every run. It is a fault of
+> sessions each of RC5, RC6 and RC8, and the disks were identical in every run. It is a fault of
 > the emulator on Windows, not of MyDOS/80.
 > If trs80gp closes with an error, start it again on the same run folder
 > (`Start-MyDOS80.ps1 -RunFolder <folder>`) and check your files with
@@ -137,18 +153,21 @@ so always start it on copies (the Windows launcher makes them for you).
 ### Real hardware
 
 On one real Model 4P (a Gotek as drive 0, a one-sided floppy drive as drive
-1) the Model 4P system disk of RC7 was started and used as it ships:
-commands and programs, the 80 x 24 command line, COPY, a full disk, files
-in many pieces (FSCK -R left them whole), and FORMAT. On the same machine,
-test disks of RC7's code showed the quicker commands, the Model III ROM
-image loaded without a restart, and FORMAT -G on one side. The Model III
-disks and the optional packages of the DOS Modules disks were not tried on
+1) this release's Model 4P system disk, as it ships and in copies holding a
+serial test program, was started and used: commands, FORMAT, MKFS, FSCK,
+COPY, REN, DEL, SETUP, TZSAVE, wildcards, FREE and the one-drive prompts
+(with Gotek images). A floppy's contents, replaced by a changed copy under a
+program's open file, had the next write refused (on a copy that also had the
+program file-writing modules installed in place of WILD and FREE; no floppy
+was physically exchanged). The Model III disks and the DOS Modules disks were not run on
 real hardware.
 
 **Not tested:** two-sided physical floppies, 80-track drives, drives 2 and
-3 of a real machine, a Model III or a Model 4 GA with this release, a
-physical hard disk, recovery after a power loss, and anything on the DOS
-Modules disks on real hardware.
+3 of a real machine, the Model III system disks, a Model III or a Model 4
+with this release, a physical hard disk, recovery after a power loss,
+anything on the DOS Modules disks on real hardware, a floppy exchanged for
+another while a command read or wrote, the one-drive swaps with real
+floppies, and a Gotek image changed while one of MyDOS/80's commands wrote.
 On real hardware prefer the one-sided system disk, use only disposable
 floppies (writing an image erases the whole disk), never an original or
 irreplaceable disk, and please tell me exactly what happened, especially
